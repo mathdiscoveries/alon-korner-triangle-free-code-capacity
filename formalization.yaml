@@ -164,7 +164,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI review agents directed by Tyler B. Hughes (cross-family blind statement-fidelity audits and blind refereeing)"
-  notes: "All 341 declarations in TriangleFreeCodeCap.PaperMaxLean audited via VerifyDraft2.lean (zero sorry, zero native_decide, standard axioms only). All 16 paper-to-Lean statements graded exact in independent cross-family statement-fidelity audits (OpenAI on Draft 1's 10 statements; Anthropic on Draft 2's 6 additive dual statements). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+  notes: "All 341 declarations in TriangleFreeCodeCap.PaperMaxLean audited via VerifyDraft2.lean (zero sorry, zero native_decide, standard axioms only). All 16 paper-to-Lean statements graded exact in independent cross-family statement-fidelity audits (OpenAI on Draft 1's 10 statements; Anthropic on Draft 2's 6 additive dual statements). Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline after this package is submitted. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "TriangleFreeCodeCapChallenge"
