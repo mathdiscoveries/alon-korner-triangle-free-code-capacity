@@ -21,6 +21,15 @@ lake build
 lake env lean TriangleFreeCodeCap/VerifyDraft2.lean
 ```
 
+## Prior Work and Antecedents
+
+- **Noga Alon, Anna Gujgiczer, János Körner, Aleksa Milojević, and Gábor Simonyi**, *"Structured codes of graphs"* (`https://arxiv.org/abs/2202.06810`) — Read in full as arXiv:2202.06810v3 (journal version numbering not compared). Introduces M_F(n) and D_F(n), proves Lemma 1 and Proposition 9 (bipartite upper bound), establishes M_{K_3}(n) for 3 <= n <= 6 and M_{C_odd}(7) = 2^9, and poses Problem 4 on...
+- **József Balogh**, *"A remark on the number of edge colorings of graphs"* (`https://doi.org/10.1016/j.ejc.2004.12.004`) — Abstract and secondary description read; full article unread [to check]. Implies the dual bound I(G) <= 2^{floor(n^2/4)} for sufficiently large n; our Lean proof establishes it unconditionally for every n >= 0.
+- **Lies Beers and Magnus Bakke Botnan**, *"Extremal Betti numbers and persistence in flag complexes"* (`https://arxiv.org/abs/2502.21294`) — Partially read (Sections 1, 3 through Theorem 10, parts of Section 6) [to check]. Bounds the first Betti number of flag complexes on n vertices by floor(n^2/4); our Lean library proves the graph-family linear dual bound and n != 3 uniqueness directly via...
+- **Willem Mantel**, *"Vraagstuk XXVIII"* (`https://zbmath.org/2643703`) — Historical reference unread in print [to check]. Mantel's theorem and its exact balanced-bipartite equality case are proved self-contained inside TriangleFreeCodeCap/LinearDual.lean.
+- **Noga Alon**, *"Graph-codes: questions, results and methods"* (`https://doi.org/10.1007/s11537-026-2536-1`) — Author's copy, local-properties section only [to check]. Notes exact graph-code sizes remain open even for triangles.
+- **Bo Bai, Yu Gao, Jie Ma, and Yuze Wu**, *"Phase transitions of structured codes of graphs"* (`https://arxiv.org/abs/2307.08266`) — Introduction and Section 2 only [to check]. Asymptotic results on structured graph codes.
+
 ## Provenance and Review Status
 
 Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline after this package is submitted.
