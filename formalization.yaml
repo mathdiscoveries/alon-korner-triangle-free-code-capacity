@@ -50,7 +50,7 @@ sources:
       16 of 17 (including all 5 of 5 main results and all 5 of 5 abstract
       claims) are formalized unconditionally in this Lean 4 package, and 1
       supporting proposition (prop:seventypes, 7-cycle exclusion at n = 7)
-      rests on recompute.py. Generated and checked by AI research agents built
+      rests on recompute.py. Generated and checked by AI systems built
       and directed by Tyler B. Hughes. No human mathematician has yet refereed
       the proof.
   - title: "Structured codes of graphs"
@@ -147,15 +147,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents built and directed by Tyler B. Hughes."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems built and directed by Tyler B. Hughes."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Goal-directed mathematical discovery and pure-kernel Lean 4 formalization."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on the 16 Lean-verified claims (all 5 main results). One supporting proposition (prop:seventypes, excluding a 7-cycle symmetry at n = 7 over 10,660 submodules) stays outside Lean as a deterministic Python replay in the companion verification archive."
@@ -203,3 +203,5 @@ alignment:
       informal: "Proposition 15 (prop:sevensym): Optimal linear triangle codes on 7 vertices invariant under permutations of orders 3, 5, and 6."
     - name: "paper_weights"
       informal: "Proposition 17 (prop:weights): Exact even weight distribution of the order-7-symmetric optimal linear triangle code on 8 vertices."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Noga Alon, József Balogh, Lies Beers, and Willem Mantel and cited authors in sources."
