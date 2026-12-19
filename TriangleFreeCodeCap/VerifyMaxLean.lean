@@ -1,10 +1,19 @@
 module
 
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+
 public import TriangleFreeCodeCap.PaperMaxLean
 
--- Complete axiom audit of 100% of all new theorem and lemma declarations added across
--- TriangleFreeCodeCap.LinearDual (26), TriangleFreeCodeCap.DualCapacity (74), and
--- TriangleFreeCodeCap.PaperMaxLean (8): 108 declarations total.
+-- Historical 108-query axiom audit subset across TriangleFreeCodeCap.LinearDual (26),
+-- TriangleFreeCodeCap.DualCapacity (74), and TriangleFreeCodeCap.PaperMaxLean (8).
+-- Note: this historical subset omits six later theorem/lemma declarations in
+-- LinearDual.lean and paper_weights_sym in PaperMaxLean.lean; all seven are queried
+-- by the broader reports TriangleFreeCodeCap/VerifyDraft2.lean (348 queries) and
+-- TriangleFreeCodeCap/Verify.lean (351 queries).
 -- Each line must report only a subset of [propext, Classical.choice, Quot.sound].
 
 -- LinearDual.lean (26 declarations)

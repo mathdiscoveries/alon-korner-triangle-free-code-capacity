@@ -18,7 +18,8 @@
     "TriangleFreeCodeCapChallenge.paper_orbit",
     "TriangleFreeCodeCapChallenge.no_perm_with_forbidden_pow_n7",
     "TriangleFreeCodeCapChallenge.paper_symmetric_seven",
-    "TriangleFreeCodeCapChallenge.paper_weights"
+    "TriangleFreeCodeCapChallenge.paper_weights",
+    "TriangleFreeCodeCapChallenge.paper_seven_types"
   ],
   "definition_names": [],
   "permitted_axioms": [

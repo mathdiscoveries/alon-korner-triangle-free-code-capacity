@@ -13,18 +13,20 @@ public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Sym.Sym2
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import TriangleFreeCodeCap
 
 /-!
 # Palomar Solution: Triangle Codes of Graphs: Exact Values on Seven and Eight Vertices, and the Dual Problem on n Vertices
 
-Proves all 17 compared statements of `Challenge.lean` via definitional bridges to the
-unconditional pure-kernel Lean 4 library `TriangleFreeCodeCap.PaperMaxLean` (`0 sorry`,
+Proves all 18 compared statements of `Challenge.lean` via definitional bridges to the
+unconditional pure-kernel Lean 4 library `TriangleFreeCodeCap` (`0 sorry`,
 `0 native_decide`, standard axioms only).
 -/
 
@@ -54,13 +56,7 @@ instance instDecidableAdj {n : ℕ} (G : Graph n) (u v : Fin n) : Decidable (adj
   inferInstanceAs (Decidable (edgeVal G u v = 1))
 
 theorem adj_symm_local {n : ℕ} {G : Graph n} {u v : Fin n} (h : adj G u v) : adj G v u :=
-  if huv : u = v then huv ▸ h
-  else
-    have h1 : edgeVal G u v = G (mkEdge huv) := dite_eq_right_of_eq_false (eq_false huv)
-    have h2 : edgeVal G v u = G (mkEdge (Ne.symm huv)) :=
-      dite_eq_right_of_eq_false (eq_false (Ne.symm huv))
-    have hswap : mkEdge (Ne.symm huv) = mkEdge huv := Subtype.ext (Sym2.eq_swap (a := v) (b := u))
-    Eq.trans h2 (Eq.trans (congrArg G hswap) (Eq.trans h1.symm h))
+  TriangleFreeCodeCap.adj_symm (G := G) (u := u) (v := v) h
 
 /-- Complete graph `K_n`. -/
 def completeGraph (n : ℕ) : Graph n := fun _ => 1
@@ -274,7 +270,7 @@ def delVert {m : ℕ} (G : Graph (m + 1)) (v : Fin (m + 1)) : Graph m :=
   graphOfRel (fun i j => adj G (v.succAbove i) (v.succAbove j))
     (fun _ _ h => adj_symm_local h)
 
-/-! ## Definitional Bridges & Proofs of All 17 Compared Theorems -/
+/-! ## Definitional Bridges & Proofs of All 18 Compared Theorems -/
 
 private theorem paper_values_bridge :
     (M_K3 7 = 512 ∧ M_Codd 7 = 512) ∧ (M_K3 8 = 4096 ∧ M_Codd 8 = 4096) ∧
@@ -290,7 +286,7 @@ theorem paper_values :
       IsLinearTriangleCode V ∧ Module.finrank (ZMod 2) V = 9) ∧
     (∃ V : Submodule (ZMod 2) (Graph 8),
       IsLinearTriangleCode V ∧ Module.finrank (ZMod 2) V = 12) :=
-  paper_values_bridge
+  TriangleFreeCodeCap.paper_values
 
 theorem paper_dual (n : ℕ) :
     D_K3 n = 2 ^ (n ^ 2 / 4) ∧ D_Codd n = 2 ^ (n ^ 2 / 4) :=
@@ -308,10 +304,15 @@ theorem paper_lindual_n3 :
       (Module.finrank (ZMod 2) S = 2 ↔
         (∃ P : Fin 3 → Bool, IsBalancedPart P ∧ S = supportSubspace (crossEdges P)) ∨
         S = evenWeightSubspace 3)) ∧
+    (∀ P : Fin 3 → Bool, IsBalancedPart P →
+      IsLinearTriangleFreeFamily (supportSubspace (crossEdges P)) ∧
+      Module.finrank (ZMod 2) (supportSubspace (crossEdges P)) = 2) ∧
     IsLinearTriangleFreeFamily (evenWeightSubspace 3) ∧
     Module.finrank (ZMod 2) (evenWeightSubspace 3) = 2 ∧
     (∀ P : Fin 3 → Bool, IsBalancedPart P →
-      evenWeightSubspace 3 ≠ supportSubspace (crossEdges P)) :=
+      evenWeightSubspace 3 ≠ supportSubspace (crossEdges P)) ∧
+    {S : Submodule (ZMod 2) (Graph 3) |
+      IsLinearTriangleFreeFamily S ∧ Module.finrank (ZMod 2) S = 2}.ncard = 4 :=
   TriangleFreeCodeCap.paper_lindual_n3
 
 theorem paper_symmetry {n : ℕ} {V : Submodule (ZMod 2) (Graph n)}
@@ -419,5 +420,12 @@ theorem paper_weights :
       weightCount V 18 = 336 ∧ weightCount V 20 = 105 ∧ weightCount V 22 = 14 ∧
       weightCount V 24 = 7 ∧ weightCount V 26 = 0 ∧ weightCount V 28 = 1 :=
   TriangleFreeCodeCap.paper_weights_sym
+
+theorem paper_seven_types (π : Equiv.Perm (Fin 7)) :
+    (∃ V : Submodule (ZMod 2) (Graph 7),
+      IsOptimalLinearTriangleCode V ∧ IsPermInvariant π V) ↔
+    (π.cycleType = 0 ∨ π.cycleType = {2, 2, 2} ∨ π.cycleType = {3, 3} ∨
+      π.cycleType = {5} ∨ π.cycleType = {6}) :=
+  TriangleFreeCodeCap.paper_seven_types π
 
 end TriangleFreeCodeCapChallenge

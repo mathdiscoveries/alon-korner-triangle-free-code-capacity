@@ -1,5 +1,11 @@
 module
 
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+
 public import TriangleFreeCodeCap.Basic
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.GroupTheory.OrderOfElement
@@ -13,7 +19,7 @@ import Mathlib.Tactic.Push
 # Vertex-Permutation Symmetry No-Go Theorems and the Orbit-Space Direct-Sum Lemma
 
 Unconditional all-`n` and `n = 7` algebraic symmetry obstructions for optimal linear
-triangle codes (`verdict.md` §4(b)–(c) of `R21-4-1`):
+triangle codes:
 
 1. **Vertex-permutation action (`permUEdge`, `permGraph`, `permGraphLin`, `permSubmodule`):**
    - Left action of `Equiv.Perm (Fin n)` on `UEdge n` and `Graph n`, preserving `HasTriangle`,
@@ -273,7 +279,7 @@ lemma isPermInvariant_iff_zpowers {n : ℕ} {π : Equiv.Perm (Fin n)}
 
 /-! ## Section 2: All-`n` Transposition No-Go Theorem (`∀ n ≥ 5`) -/
 
-/-- **All-`n` Transposition No-Go (`verdict.md` §4(b), unconditional for every `n ≥ 5`):**
+/-- **All-`n` Transposition No-Go (unconditional for every `n ≥ 5`):**
 No optimal linear triangle code on `Fin n` (`n ≥ 5`) is invariant under any transposition
 `Equiv.swap a b` (`a ≠ b`). -/
 theorem no_transposition_invariant_optimal_code
@@ -607,7 +613,7 @@ theorem finrank_fixed_direct_sum {n : ℕ} {H : Subgroup (Equiv.Perm (Fin n))}
   rw [hsup, hinf, finrank_bot, add_zero] at hadd
   exact hadd.symm
 
-/-- **Orbit-Space Direct-Sum Lemma, Part 1 (`verdict.md` §4(c), all `n` and all `H ≤ S_n`):**
+/-- **Orbit-Space Direct-Sum Lemma, Part 1 (all `n` and all `H ≤ S_n`):**
 If `V` is an `H`-invariant optimal linear triangle code and `P` is a balanced bipartition
 with `H`-invariant cross-edge set, then
 `dim(V^H) + orb_H(cross(P)) = orb_H(E)`. -/
@@ -626,7 +632,7 @@ theorem orbit_lemma_dim_fixed
   rw [finrank_supportSubspace_inf_fixedGraphs hP, finrank_fixedGraphs] at hsum
   exact hsum
 
-/-- **Orbit-Space Direct-Sum Lemma, Part 2 (`verdict.md` §4(c), all `n` and all `H ≤ S_n`):**
+/-- **Orbit-Space Direct-Sum Lemma, Part 2 (all `n` and all `H ≤ S_n`):**
 Under the hypotheses of Part 1, every `H`-invariant triangle-free edge set `S` satisfies
 `orb_H(S) ≤ orb_H(cross(P))`. -/
 theorem orbit_lemma_triangleFree_bound
@@ -908,7 +914,7 @@ lemma orbitCount_crossEdges_threeCycle {n : ℕ} {a b c : Fin n}
           exact ⟨p, hp, by rw [hpeq, mkEdge_symm hne]⟩
   rw [orbitCount, ← hbij, Finset.card_product, hA'_card, hAc_card]
 
-/-- **All-`n` 3-Cycle No-Go (`verdict.md` §4(c), unconditional for every `n ≥ 6`):**
+/-- **All-`n` 3-Cycle No-Go (unconditional for every `n ≥ 6`):**
 No optimal linear triangle code on `Fin n` (`n ≥ 6`) is invariant under any 3-cycle
 `(a b c)` (`a, b, c` pairwise distinct). -/
 theorem no_threeCycle_invariant_optimal_code

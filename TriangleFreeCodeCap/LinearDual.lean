@@ -1,6 +1,13 @@
 module
 
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+
 public import TriangleFreeCodeCap.Basic
+public import Mathlib.Data.Set.Card
 
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -31,6 +38,10 @@ dual Alon–Körner problem) and the exact `n = 3` classification for `TriangleF
    - At `n = 3`, a linear triangle-free family `S` has dimension `2 = 3 ^ 2 / 4` if and only if
      `S = supportSubspace (crossEdges P)` for a balanced bipartition `P` (3 subspaces) OR
      `S = evenWeightSubspace 3` (the 4th subspace of all even-weight graphs on 3 vertices).
+   - Each balanced cross-edge subspace on 3 vertices (the subgraphs of a path with two edges) is
+     a linear triangle-free family of dimension `2`, the three are pairwise distinct, and exactly
+     four linear triangle-free families on 3 vertices have dimension `2`
+     (`ncard_linearTriangleFree_dim_two_three`).
 -/
 
 @[expose] public section
@@ -962,5 +973,143 @@ theorem linearDual_extremal_n3_iff
   · rintro (⟨P, hbal, rfl⟩ | rfl)
     · rw [finrank_supportSubspace, card_crossEdges_of_balanced hbal]; decide
     · exact finrank_evenWeightSubspace_three
+
+/-! ### The four extremal families at `n = 3` -/
+
+/-- `supportSubspace` is injective: different edge sets give different subspaces. -/
+lemma supportSubspace_injective {n : ℕ} : Function.Injective (@supportSubspace n) := by
+  have key : ∀ {A B : Finset (UEdge n)}, supportSubspace A = supportSubspace B → A ⊆ B := by
+    intro A B hAB e heA
+    by_contra heB
+    let G : Graph n := fun f => if f = e then 1 else 0
+    have hmem : G ∈ supportSubspace A := by
+      rw [mem_supportSubspace]
+      intro f hf
+      have hfe : f ≠ e := by
+        rintro rfl
+        exact hf heA
+      simp [G, hfe]
+    rw [hAB, mem_supportSubspace] at hmem
+    have h1 := hmem e heB
+    simp [G] at h1
+  intro A B hAB
+  exact Finset.Subset.antisymm (key hAB) (key hAB.symm)
+
+/-- Every cross-edge subspace consists of bipartite graphs, so it is triangle-free. -/
+lemma crossSubspace_isLinearTriangleFree {n : ℕ} (P : Fin n → Bool) :
+    IsLinearTriangleFreeFamily (supportSubspace (crossEdges P)) :=
+  fun _ hG => not_hasTriangle_of_isBipartite (isBipartite_of_mem_crossSubspace hG)
+
+/-- A balanced cross-edge subspace on 3 vertices has dimension `2`. -/
+lemma finrank_crossSubspace_three {P : Fin 3 → Bool} (hbal : IsBalancedPart P) :
+    Module.finrank (ZMod 2) (supportSubspace (crossEdges P)) = 2 := by
+  rw [finrank_supportSubspace, card_crossEdges_of_balanced hbal]
+  decide
+
+/-- The bipartition of `Fin 3` putting vertex `i` alone on one side. Its cross edges are the
+two edges at `i`, a path with two edges. -/
+def starPart (i : Fin 3) : Fin 3 → Bool := fun j => decide (j = i)
+
+lemma starPart_balanced (i : Fin 3) : IsBalancedPart (starPart i) := by
+  left
+  fin_cases i <;> decide
+
+/-- For distinct vertices `i`, `j`, `k` of `Fin 3`, the edge `{j, k}` crosses `starPart j` but
+not `starPart i`, so the two cross-edge sets differ. -/
+lemma crossEdges_starPart_ne {i j k : Fin 3} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
+    crossEdges (starPart i) ≠ crossEdges (starPart j) := by
+  intro h
+  have hj : mkEdge hjk ∈ crossEdges (starPart j) := by
+    simp only [crossEdges, mem_filter, mem_univ, true_and, isCrossEdge_mkEdge, starPart]
+    simp [hjk, Ne.symm hjk]
+  have hi : mkEdge hjk ∉ crossEdges (starPart i) := by
+    simp only [crossEdges, mem_filter, mem_univ, true_and, isCrossEdge_mkEdge, starPart]
+    simp [Ne.symm hij, Ne.symm hik]
+  rw [h] at hi
+  exact hi hj
+
+/-- **Exactly four extremal families at `n = 3`:** the set of linear triangle-free families on
+`Fin 3` of dimension `2` has exactly four elements, namely the three balanced cross-edge subspaces
+(subgraphs of the paths with two edges) and `evenWeightSubspace 3`. -/
+theorem ncard_linearTriangleFree_dim_two_three :
+    {S : Submodule (ZMod 2) (Graph 3) |
+      IsLinearTriangleFreeFamily S ∧ Module.finrank (ZMod 2) S = 2}.ncard = 4 := by
+  -- Upper bound: every such family is `evenWeightSubspace 3` or the support subspace of a
+  -- 2-element edge set, and there are only three 2-element edge sets.
+  have hTU : {S : Submodule (ZMod 2) (Graph 3) |
+      IsLinearTriangleFreeFamily S ∧ Module.finrank (ZMod 2) S = 2} ⊆
+      insert (evenWeightSubspace 3)
+        (supportSubspace '' (↑((Finset.univ : Finset (UEdge 3)).powersetCard 2) :
+          Set (Finset (UEdge 3)))) := by
+    intro S hS
+    rw [Set.mem_setOf_eq] at hS
+    obtain ⟨hS, hdim⟩ := hS
+    rcases (linearDual_extremal_n3_iff hS).mp hdim with ⟨P, hbal, rfl⟩ | rfl
+    · refine Set.mem_insert_of_mem _ ⟨crossEdges P, ?_, rfl⟩
+      rw [Finset.mem_coe, Finset.mem_powersetCard]
+      refine ⟨Finset.subset_univ _, ?_⟩
+      rw [card_crossEdges_of_balanced hbal]
+      decide
+    · exact Set.mem_insert _ _
+  have hfin : (insert (evenWeightSubspace 3)
+      (supportSubspace '' (↑((Finset.univ : Finset (UEdge 3)).powersetCard 2) :
+        Set (Finset (UEdge 3))))).Finite :=
+    ((Finset.finite_toSet _).image _).insert _
+  have hU4 : (insert (evenWeightSubspace 3)
+      (supportSubspace '' (↑((Finset.univ : Finset (UEdge 3)).powersetCard 2) :
+        Set (Finset (UEdge 3))))).ncard ≤ 4 := by
+    refine (Set.ncard_insert_le _ _).trans ?_
+    have himg := Set.ncard_image_le (f := @supportSubspace 3)
+      (Finset.finite_toSet ((Finset.univ : Finset (UEdge 3)).powersetCard 2))
+    rw [Set.ncard_coe_finset, Finset.card_powersetCard, Finset.card_univ, card_UEdge] at himg
+    have hc : (Nat.choose 3 2).choose 2 = 3 := by decide
+    omega
+  -- Lower bound: the four named families are distinct members.
+  have hE0 := evenWeightSubspace_three_ne_crossSubspace _ (starPart_balanced 0)
+  have hE1 := evenWeightSubspace_three_ne_crossSubspace _ (starPart_balanced 1)
+  have hE2 := evenWeightSubspace_three_ne_crossSubspace _ (starPart_balanced 2)
+  have h01 : supportSubspace (crossEdges (starPart 0)) ≠ supportSubspace (crossEdges (starPart 1)) :=
+    fun h => crossEdges_starPart_ne (k := 2) (by decide) (by decide) (by decide)
+      (supportSubspace_injective h)
+  have h02 : supportSubspace (crossEdges (starPart 0)) ≠ supportSubspace (crossEdges (starPart 2)) :=
+    fun h => crossEdges_starPart_ne (k := 1) (by decide) (by decide) (by decide)
+      (supportSubspace_injective h)
+  have h12 : supportSubspace (crossEdges (starPart 1)) ≠ supportSubspace (crossEdges (starPart 2)) :=
+    fun h => crossEdges_starPart_ne (k := 0) (by decide) (by decide) (by decide)
+      (supportSubspace_injective h)
+  have hsub : ({evenWeightSubspace 3, supportSubspace (crossEdges (starPart 0)),
+      supportSubspace (crossEdges (starPart 1)), supportSubspace (crossEdges (starPart 2))} :
+        Set (Submodule (ZMod 2) (Graph 3))) ⊆
+      {S : Submodule (ZMod 2) (Graph 3) |
+        IsLinearTriangleFreeFamily S ∧ Module.finrank (ZMod 2) S = 2} := by
+    intro S hS
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hS
+    rw [Set.mem_setOf_eq]
+    rcases hS with rfl | rfl | rfl | rfl
+    · exact ⟨evenWeightSubspace_three_isLinearTriangleFree, finrank_evenWeightSubspace_three⟩
+    all_goals exact ⟨crossSubspace_isLinearTriangleFree _,
+      finrank_crossSubspace_three (starPart_balanced _)⟩
+  have hX : ({supportSubspace (crossEdges (starPart 0)),
+      supportSubspace (crossEdges (starPart 1)), supportSubspace (crossEdges (starPart 2))} :
+        Set (Submodule (ZMod 2) (Graph 3))).ncard = 3 := by
+    have hn0 : supportSubspace (crossEdges (starPart 0)) ∉
+        ({supportSubspace (crossEdges (starPart 1)), supportSubspace (crossEdges (starPart 2))} :
+          Set (Submodule (ZMod 2) (Graph 3))) := by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+      exact ⟨h01, h02⟩
+    rw [Set.ncard_insert_of_notMem hn0 (Set.toFinite _), Set.ncard_pair h12]
+  have h4 : ({evenWeightSubspace 3, supportSubspace (crossEdges (starPart 0)),
+      supportSubspace (crossEdges (starPart 1)), supportSubspace (crossEdges (starPart 2))} :
+        Set (Submodule (ZMod 2) (Graph 3))).ncard = 4 := by
+    have hnE : evenWeightSubspace 3 ∉
+        ({supportSubspace (crossEdges (starPart 0)), supportSubspace (crossEdges (starPart 1)),
+          supportSubspace (crossEdges (starPart 2))} : Set (Submodule (ZMod 2) (Graph 3))) := by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+      exact ⟨hE0, hE1, hE2⟩
+    rw [Set.ncard_insert_of_notMem hnE (Set.toFinite _), hX]
+  apply le_antisymm
+  · exact (Set.ncard_le_ncard hTU hfin).trans hU4
+  · rw [← h4]
+    exact Set.ncard_le_ncard hsub (hfin.subset hTU)
 
 end TriangleFreeCodeCap

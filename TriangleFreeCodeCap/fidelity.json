@@ -1,0 +1,898 @@
+{
+  "schema_version": 2,
+  "target": "TriangleFreeCodeCap",
+  "spec_module": "Challenge",
+  "sources_sha256": "091987ff58164b7afbfacacb4d3ab4bb1293ce73e72450fbe06ad6545c116521",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "info-coding",
+  "external_hypotheses": [],
+  "out_of_scope_note": "Outside the Spec and not counted: the values of M_K3(n) and M_Codd(n) for n >= 9 together with the existence of optimal linear triangle codes there (open, not stated in Lean).",
+  "domain_model_checks": [
+    {
+      "decl": "TriangleFreeCodeCapChallenge.adj",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard labeled simple graph theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean defines adj G u v as edgeVal G u v = 1. It is irreflexive (the diagonal value is 0) and symmetric (adj_symm_local), which is graph adjacency."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.edgeVal",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard labeled simple graph theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Total edge indicator with value 0 on the diagonal, matching loopless simple graphs. No information is lost."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.mkEdge",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard labeled simple graph theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "s(u, v) with a non-diagonality proof. Sym2 makes it independent of order, so it is the unordered edge {u,v}."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.UEdge",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard labeled simple graph theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The non-diagonal elements of Sym2 (Fin n): exactly the C(n,2) unordered pairs of distinct vertices of [n] = {0, ..., n-1}."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.Graph",
+      "discipline": "info-coding",
+      "canonical_reference": "Alon-Gujgiczer-Körner-Milojević-Simonyi 2023, Structured codes of graphs (SIAM J. Discrete Math. 37, arXiv:2202.06810); the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "UEdge n → ZMod 2 is the F_2 edge-indicator space of labeled simple graphs on [n], with symmetric difference as addition, exactly as in the informal claim ledger Notation."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsLinearTriangleCode",
+      "discipline": "info-coding",
+      "canonical_reference": "Alon-Gujgiczer-Körner-Milojević-Simonyi 2023, Structured codes of graphs (SIAM J. Discrete Math. 37, arXiv:2202.06810); the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "A subspace whose nonzero members all contain a triangle. For a subspace this is equivalent to its element set being a triangle code, since G + H ∈ V."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.HasTriangle",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard labeled simple graph theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Some a < b < c have all three edges present. Because adj is symmetric and irreflexive, the ordering loses no generality. It is false for n ≤ 2."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.M_Codd",
+      "discipline": "info-coding",
+      "canonical_reference": "Alon-Gujgiczer-Körner-Milojević-Simonyi 2023, Structured codes of graphs (SIAM J. Discrete Math. 37, arXiv:2202.06810); the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Finset.sup of card over all odd-cycle codes among the finitely many finsets of graphs. The filter contains the empty family and every singleton, so this is a genuine maximum of at least 1 (footgun signed off)."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsOddCycleCode",
+      "discipline": "info-coding",
+      "canonical_reference": "Alon-Gujgiczer-Körner-Milojević-Simonyi 2023, Structured codes of graphs (SIAM J. Discrete Math. 37, arXiv:2202.06810); the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any two distinct members, the symmetric difference G + H contains an odd cycle. Every family of graphs on [n] is finite, so using Finset loses nothing."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.HasOddCycle",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard labeled simple graph theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "An injective map Fin (2k+3) → Fin n with consecutive vertices adjacent. Fin addition wraps around, so the closing edge is included. This is a simple odd cycle of length at least 3; k = 0 is a triangle, and the negation means bipartite."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.M_K3",
+      "discipline": "info-coding",
+      "canonical_reference": "Alon-Gujgiczer-Körner-Milojević-Simonyi 2023, Structured codes of graphs (SIAM J. Discrete Math. 37, arXiv:2202.06810); the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Finset.sup of card over all triangle codes. The filter contains the empty family and every singleton, so this is a genuine maximum of at least 1 (footgun signed off)."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsTriangleCode",
+      "discipline": "info-coding",
+      "canonical_reference": "Alon-Gujgiczer-Körner-Milojević-Simonyi 2023, Structured codes of graphs (SIAM J. Discrete Math. 37, arXiv:2202.06810); the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any two distinct members, the symmetric difference G + H contains a triangle, matching the triangle code in the informal claim ledger."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.D_Codd",
+      "discipline": "info-coding",
+      "canonical_reference": "Alon-Gujgiczer-Körner-Milojević-Simonyi 2023, Structured codes of graphs (SIAM J. Discrete Math. 37, arXiv:2202.06810); the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The maximum over arbitrary (not only linear) families whose pairwise symmetric differences are bipartite. Finset.sup is a genuine maximum of at least 1."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsOddCycleFreeDiffFamily",
+      "discipline": "info-coding",
+      "canonical_reference": "Alon-Gujgiczer-Körner-Milojević-Simonyi 2023, Structured codes of graphs (SIAM J. Discrete Math. 37, arXiv:2202.06810); the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any two distinct members, G + H has no odd cycle: the dual odd-cycle condition in the informal claim ledger."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.D_K3",
+      "discipline": "info-coding",
+      "canonical_reference": "Alon-Gujgiczer-Körner-Milojević-Simonyi 2023, Structured codes of graphs (SIAM J. Discrete Math. 37, arXiv:2202.06810); the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The maximum over arbitrary families whose pairwise symmetric differences are triangle-free. Finset.sup is a genuine maximum of at least 1."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsTriangleFreeDiffFamily",
+      "discipline": "info-coding",
+      "canonical_reference": "Alon-Gujgiczer-Körner-Milojević-Simonyi 2023, Structured codes of graphs (SIAM J. Discrete Math. 37, arXiv:2202.06810); the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any two distinct members, G + H contains no triangle: the dual triangle condition in the informal claim ledger."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.crossEdges",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard bipartitions and complete bipartite graphs; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The edges whose endpoints get different colors under P : Fin n → Bool, i.e. E_P. An empty side is allowed; balance is imposed separately by IsBalancedPart."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.isCrossEdge",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard bipartitions and complete bipartite graphs; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Sym2.lift of P u != P v with an explicit symmetry proof, so it is well defined on unordered pairs."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.supportSubspace",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard F_2-linear coding theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The graphs that vanish off S, i.e. all subgraphs of the graph with edge set S (the space ⟨S⟩ in the informal claim ledger). Its dimension is |S|."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsBalancedPart",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard bipartitions and complete bipartite graphs; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "One color class has exactly n / 2 = floor(n/2) vertices, so the other has ceil(n/2), in either orientation. This is the informal claim ledger balanced bipartition (footgun signed off)."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsLinearTriangleFreeFamily",
+      "discipline": "info-coding",
+      "canonical_reference": "Companion manuscript Theorem 3 as quoted in the informal claim ledger; standard F_2-linear algebra",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "A subspace none of whose members contains a triangle, as in the informal claim ledger. Including the zero graph is harmless."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.evenWeightSubspace",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard F_2-linear coding theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The kernel of the edge-parity functional: all graphs with an even number of edges."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.edgeSumLin",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard F_2-linear coding theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "G ↦ Σ_e G e in ZMod 2, the edge count mod 2. It is F_2-linear."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.doubleTransposition",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard permutation-group actions on labeled graphs and edge orbits; the informal claim ledger Notation",
+      "restrictions": [
+        "The definition does not require a, b, c, d to be pairwise distinct (it is degenerate when they coincide). Every theorem that uses it (paper_symmetry, no_perm_with_forbidden_pow_n7) assumes all six distinctness conditions."
+      ],
+      "restriction_excerpts": [
+        "Equiv.swap a b * Equiv.swap c d",
+        "a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d →",
+        "product of two disjoint transpositions"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "README.md"
+      ],
+      "fidelity": "qualified",
+      "notes": "swap a b * swap c d is (a b)(c d). Distinctness is carried by the theorem hypotheses, and README states 'disjoint'."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.threeCycle",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard permutation-group actions on labeled graphs and edge orbits; the informal claim ledger Notation",
+      "restrictions": [
+        "The definition does not require a, b, c to be pairwise distinct (it is degenerate when they coincide). Every theorem that uses it (paper_symmetry, no_perm_with_forbidden_pow_n7) assumes distinctness."
+      ],
+      "restriction_excerpts": [
+        "Equiv.swap a b * Equiv.swap b c",
+        "a ≠ b → b ≠ c → a ≠ c →"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified",
+      "notes": "With Mathlib's composition convention, swap a b * swap b c sends a → b → c → a: the 3-cycle (a b c) for distinct arguments."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsPermInvariant",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard permutation-group actions on labeled graphs and edge orbits; the informal claim ledger Notation",
+      "restrictions": [
+        "Invariance is stated as forward closure (πV ⊆ V), not as the informal claim ledger wording that π maps V onto itself. The two are equivalent because V is finite and permGraph π is injective."
+      ],
+      "restriction_excerpts": [
+        "∀ G ∈ V, permGraph π G ∈ V",
+        "Invariance of a linear code under a single vertex permutation."
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Equivalent to πV = V, so nothing is lost."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.permGraph",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard permutation-group actions on labeled graphs and edge orbits; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "e ↦ G(π⁻¹ e) is the standard left action: {u,v} is an edge of G iff {π u, π v} is an edge of πG. Inv.inv is the permutation-group inverse (footgun signed off)."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.permUEdge",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard permutation-group actions on labeled graphs and edge orbits; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "{u,v} ↦ {π u, π v} via Sym2.map, with non-diagonality following from the injectivity of π."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsOptimalLinearTriangleCode",
+      "discipline": "info-coding",
+      "canonical_reference": "Companion manuscript definition as quoted in the informal claim ledger Notation; Alon-Gujgiczer-Körner-Milojević-Simonyi 2023 Proposition 9 bound",
+      "restrictions": [
+        "'Optimal' means attaining exactly dimension C(n,2) - floor(n^2/4), the manuscript's own definition. It does not mean maximum dimension among linear triangle codes on [n]. The two agree whenever such a code exists, because by paper_upper 2^dim V ≤ M_K3(n) ≤ 2^(C(n,2) - floor(n^2/4))."
+      ],
+      "restriction_excerpts": [
+        "Module.finrank (ZMod 2) V = n.choose 2 - n ^ 2 / 4",
+        "An optimal linear triangle code attaining dimension"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "The natural subtraction never truncates. The value is floor((n-1)^2/4) = 1, 2, 4, 6, 9, 12 for n = 3..8 (footguns signed off)."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.permSubmodule",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard permutation-group actions on labeled graphs and edge orbits; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The image of V under the linear map permGraph π, i.e. πV. paper_two_codes uses it to express non-isomorphism."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.weightCount",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard F_2-linear coding theory (weight distribution); the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The number of members of V with exactly w edges, i.e. the coefficients of the weight distribution."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.submoduleFinset",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard F_2-linear coding theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The element set of V as a Finset, using classical decidability. Its size is 2^dim V; no restriction."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.graphWeight",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard F_2-linear coding theory (Hamming weight); the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Hamming weight: the number of edges e with G e = 1."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.completeGraph",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard labeled simple graph theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The constant-1 function, i.e. K_n."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.triIndepCount",
+      "discipline": "info-coding",
+      "canonical_reference": "Companion manuscript Lemmas 9-11 as quoted in the informal claim ledger; standard complete multipartite graphs",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "I(G) = |ℐ(G)|, as quoted in the informal claim ledger. It is at least 1 because the empty subgraph qualifies."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.triIndepFinset",
+      "discipline": "info-coding",
+      "canonical_reference": "Companion manuscript Lemmas 9-11 as quoted in the informal claim ledger; standard complete multipartite graphs",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "ℐ(G): all triangle-independent subgraphs of G, as a Finset."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsTriangleIndep",
+      "discipline": "info-coding",
+      "canonical_reference": "Companion manuscript Lemmas 9-11 as quoted in the informal claim ledger; standard complete multipartite graphs",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "S ⊆ G, and for every ordered triangle (a,b,c) of G, S does not contain both ab and bc. Ranging over all orderings, this is exactly 'at most one edge of each triangle of G'."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsSubgraph",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard labeled simple graph theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Edge containment on the same labeled vertex set (a spanning subgraph), which is the sense used in ℐ(G)."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsCompleteMultipartite",
+      "discipline": "info-coding",
+      "canonical_reference": "Companion manuscript Lemmas 9-11 as quoted in the informal claim ledger; standard complete multipartite graphs",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Non-adjacency is transitive, which is the manuscript's own definition quoted in the informal claim ledger. Non-adjacency is automatically reflexive and symmetric here, so it is an equivalence relation."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.delVert",
+      "discipline": "info-coding",
+      "canonical_reference": "Companion manuscript Lemma 11 as quoted in the informal claim ledger; standard vertex deletion",
+      "restrictions": [
+        "G - v is relabeled onto Fin m through the order-preserving injection v.succAbove, instead of keeping the vertex set [n] minus {v}. I(G - v) does not change under this relabeling."
+      ],
+      "restriction_excerpts": [
+        "adj G (v.succAbove i) (v.succAbove j)",
+        "(G : Graph (m + 1)) (v : Fin (m + 1)) : Graph m"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "This is the induced subgraph on the remaining vertices, the usual G - v up to an order-preserving relabeling."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.instDecidableAdj",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard labeled simple graph theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Decidability instance inherited from DecidableEq on ZMod 2; no mathematical content."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.graphOfRel",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard labeled simple graph theory; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The graph whose edges are the pairs {x,y}, x ≠ y, with R x y, for a decidable symmetric R. The diagonal of R is ignored. It is used only to build delVert."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.partOf",
+      "discipline": "info-coding",
+      "canonical_reference": "Companion manuscript Lemma 11 as quoted in the informal claim ledger; standard complete multipartite graphs",
+      "restrictions": [
+        "partOf G x is the closed non-neighborhood of x. It is the part containing x only when G is complete multipartite, and its only theorem use (paper_deletion) assumes that."
+      ],
+      "restriction_excerpts": [
+        "Finset.univ.filter (fun y : Fin n => ¬ adj G x y)",
+        "(hcm : IsCompleteMultipartite G)"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified",
+      "notes": "Under hcm, non-adjacency is an equivalence relation and partOf is its class P_v."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.parts",
+      "discipline": "info-coding",
+      "canonical_reference": "Companion manuscript Lemma 11 as quoted in the informal claim ledger; standard complete multipartite graphs",
+      "restrictions": [
+        "parts G is the set of distinct closed non-neighborhoods. It is a partition into parts only when G is complete multipartite, and it is used only under that hypothesis (paper_deletion)."
+      ],
+      "restriction_excerpts": [
+        "Finset.univ.image (partOf G)",
+        "(hcm : IsCompleteMultipartite G)"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified",
+      "notes": "Under hcm, (parts G).erase (partOf G v) is exactly Q_2, ..., Q_r."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.insideEdges",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard bipartitions and complete bipartite graphs; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The edges with both ends on the same side; the complement of crossEdges P."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.orbitCount",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard permutation-group actions on labeled graphs and edge orbits; the informal claim ledger Notation",
+      "restrictions": [
+        "orbitCount counts the H-orbits that meet S. This equals orb_H(S) only when S is H-invariant. Every theorem use is on an H-invariant set: by hypothesis IsEdgeSetInvariant, or Finset.univ."
+      ],
+      "restriction_excerpts": [
+        "(orbitSet H S).card",
+        "IsEdgeSetInvariant H S →"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified",
+      "notes": "paper_orbit applies it to crossEdges P (hP), to S (hypothesis) and to Finset.univ, all of them invariant."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.orbitSet",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard permutation-group actions on labeled graphs and edge orbits; the informal claim ledger Notation",
+      "restrictions": [
+        "orbitSet is the set of H-orbits meeting S. These are the orbits contained in S only when S is H-invariant, which holds at every theorem use."
+      ],
+      "restriction_excerpts": [
+        "Set of `H`-orbits intersecting `S`.",
+        "S.image (edgeOrbit H)"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified",
+      "notes": "The docstring discloses that it means orbits intersecting S."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.edgeOrbit",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard permutation-group actions on labeled graphs and edge orbits; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The image of e under all π ∈ H: the H-orbit of e."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.fixedGraphs",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard permutation-group actions on labeled graphs and edge orbits; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Fix(H): the subspace of graphs with permGraph π G = G for all π ∈ H."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsEdgeSetInvariant",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard permutation-group actions on labeled graphs and edge orbits; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "πe ∈ S for all π ∈ H and e ∈ S. H is a subgroup (closed under inverses), so this forward closure is equivalent to πS = S."
+    },
+    {
+      "decl": "TriangleFreeCodeCapChallenge.IsGroupInvariant",
+      "discipline": "info-coding",
+      "canonical_reference": "Standard permutation-group actions on labeled graphs and edge orbits; the informal claim ledger Notation",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Invariance under every π ∈ H. H is a subgroup, so this is equivalent to πV = V for all π ∈ H, matching the informal claim ledger."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "helper_adj_symm",
+      "is_main": false,
+      "informal_statement": "For every n, every graph G on [n] and all vertices u, v of [n], adjacency in G is symmetric: if u is adjacent to v in G, then v is adjacent to u in G.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.adj_symm_local",
+      "lean_statement_sha256": "f533ba4977f859f60603f08b004ab202ee883a6eb509f239f1604a61bd537f76",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TriangleFreeCodeCap.adj_symm_local_nonvacuous",
+      "justification": "Matches helper_adj_symm. It carries its own proof term in Challenge.lean, is used to define delVert, is not in comparator.json and is not a manuscript claim. Kernel witness bound."
+    },
+    {
+      "claim_id": "thm_values",
+      "is_main": true,
+      "informal_statement": "M_{K_3}(7) = M_{C_odd}(7) = 512, M_{K_3}(8) = M_{C_odd}(8) = 4096, and linear triangle codes of dimensions 9 on 7 vertices and 12 on 8 vertices exist.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_values",
+      "lean_statement_sha256": "df8c378b596d1a8e7a340e7c2337736ab04495a5eb3efd0f201400a72a37b4ee",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "justification": "The four conjuncts match thm_values. 2^9 = 512 and 2^12 = 4096, and the dimensions 9 = 21 - 12 and 12 = 28 - 16 are the optimal dimensions. Closed statement with no hypotheses, so no witness is needed."
+    },
+    {
+      "claim_id": "thm_dual",
+      "is_main": true,
+      "informal_statement": "Theorem 2 (thm:dual): For every n >= 0, D_{K_3}(n) = D_{C_odd}(n) = 2^{floor(n^2/4)}.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_dual",
+      "lean_statement_sha256": "7c7b75933d2808c0f0e19b9fd25aadf059368cba216e6e4d9149f2075f9baa86",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TriangleFreeCodeCap.paper_dual_nonvacuous",
+      "justification": "Matches thm_dual for all n including 0, 1 and 2 (values 1, 1, 2). The D quantities range over arbitrary families, not only linear ones."
+    },
+    {
+      "claim_id": "thm_lindual",
+      "is_main": true,
+      "informal_statement": "Theorem 3 (thm:lindual): Every linear triangle-free graph family S on n vertices has dim S <= floor(n^2/4), and for n != 3 equality holds iff S is the family of all subgraphs of a balanced complete bipartite graph.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_lindual",
+      "lean_statement_sha256": "1273047c52e6ab5cf6a4a831d68fc2490d2960f911447d9f118975182ed24239",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TriangleFreeCodeCap.paper_lindual_nonvacuous",
+      "justification": "Matches thm_lindual. The n ≠ 3 exclusion is genuine (see paper_lindual_n3). Witness bound for the hS binder."
+    },
+    {
+      "claim_id": "thm_lindual_n3",
+      "is_main": true,
+      "informal_statement": "Theorem 3, case n = 3 (Section 3.3, after the proof of Theorem 3): the four 2-dimensional linear triangle-free graph families on 3 vertices are the three balanced bipartite subgraph spaces and the distinct subspace evenWeightSubspace 3.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_lindual_n3",
+      "lean_statement_sha256": "00ed9c869c7c7f612ab6328459e54e72aad0f48c769f30284489fb592bcc8bed",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "justification": "The six conjuncts match the informal claim ledger formalization. A hand count gives 4: the 2-dimensional subspaces avoiding the triangle are kernels of the odd-weight functionals, 3 single-edge functionals plus the all-ones functional. Closed statement. The ncard footgun is benign."
+    },
+    {
+      "claim_id": "thm_symmetry",
+      "is_main": true,
+      "informal_statement": "Theorem 4 (thm:symmetry): No bound-attaining linear triangle code on n vertices (dim = C(n,2) - floor(n^2/4)) is invariant under a transposition (n >= 5), a 3-cycle (n >= 6), or a product of two disjoint transpositions (odd n >= 7).",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_symmetry",
+      "lean_statement_sha256": "aa792f1232429b5a4aeb9ca463d0999890ced1a689fd6e628de3cf0bca370e37",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TriangleFreeCodeCap.paper_symmetry_nonvacuous",
+      "justification": "The three implications match thm_symmetry, with distinctness hypotheses on the vertices and n % 2 = 1 expressing oddness. The theorem is conditional on an optimal code existing; Lean supplies one at n = 7 and n = 8. Witness bound."
+    },
+    {
+      "claim_id": "thm_twocodes",
+      "is_main": true,
+      "informal_statement": "Theorem 5 (thm:twocodes): Existence of an order-7 permutation pi on 8 vertices and two non-isomorphic pi-invariant bound-attaining (dimension-12) linear triangle codes V and W both containing K_8, with weightCount V 4 = 7 and weightCount W 4 = 0.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_two_codes",
+      "lean_statement_sha256": "7fe404f4dcba54fb2cee6020683aeb6dfee0766ceb1be85322032efce44be852",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "justification": "Matches thm_twocodes. orderOf π = 7 in S_8 forces a 7-cycle with one fixed point. The non-isomorphism clause is stated explicitly through permSubmodule; it also follows from the weight-4 counts. Closed existential, so no witness is needed."
+    },
+    {
+      "claim_id": "prop_upper",
+      "is_main": false,
+      "informal_statement": "Proposition 7 (prop:upper): For all n >= 0, M_{K_3}(n) <= M_{C_odd}(n) <= 2^{C(n,2) - floor(n^2/4)}, with equality whenever a bound-attaining linear triangle code (dim = C(n,2) - floor(n^2/4)) exists.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_upper",
+      "lean_statement_sha256": "341399680ac26219915dc9e7c53fdfad1ac62794324a3b1941e35425d22fe981",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TriangleFreeCodeCap.paper_upper_nonvacuous",
+      "justification": "Matches prop_upper. The two inequalities are unconditional, and the equality clause is quantified over every optimal V. The subtraction never truncates."
+    },
+    {
+      "claim_id": "prop_small",
+      "is_main": false,
+      "informal_statement": "M_{K_3}(n) = M_{C_odd}(n) = 2, 4, 16, 64 for n = 3, 4, 5, 6.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_small",
+      "lean_statement_sha256": "3fb4656224d12c685ddfedd93833381290790f9f03f0eae2544e23e4711a64fa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "justification": "Matches prop_small. The values equal 2^(C(n,2) − ⌊n²/4⌋) for n = 3..6. Closed statement."
+    },
+    {
+      "claim_id": "lem_compression",
+      "is_main": false,
+      "informal_statement": "Lemma 9 (lem:compression): Kleitman downward compression identity D_{K_3}(n) = max_G I(G) over all graphs G on n vertices.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_compression",
+      "lean_statement_sha256": "62979e86653fa80cf5f5f227a253f63f804fe06651f5a3f181f24c9004b8b034",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TriangleFreeCodeCap.paper_compression_nonvacuous",
+      "justification": "Matches lem_compression. Finset.univ.sup triIndepCount over the finite nonempty type Graph n is the attained maximum."
+    },
+    {
+      "claim_id": "lem_zykov",
+      "is_main": false,
+      "informal_statement": "Lemma 10 (lem:zykov): Zykov symmetrization: for every n >= 0, some complete multipartite graph on n vertices attains max_G I(G).",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_zykov",
+      "lean_statement_sha256": "3b038819d8111c60f8c17bba84d86ddc1d6cbac4663b386c8d3f870ee11d25ab",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TriangleFreeCodeCap.paper_zykov_nonvacuous",
+      "justification": "Matches lem_zykov. Like the manuscript, it asserts existence of one multipartite maximizer."
+    },
+    {
+      "claim_id": "lem_deletion",
+      "is_main": false,
+      "informal_statement": "Lemma 11 (lem:deletion): Vertex deletion inequality I(G) <= (1 + sum_{Q != P_v} (2^|Q| - 1)) * I(G - v) for every complete multipartite graph G on m + 1 vertices and every vertex v.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_deletion",
+      "lean_statement_sha256": "ed270410d56c2f9fca83720bc419c45932219ca9e0db69f9d640d19a71405033",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TriangleFreeCodeCap.paper_deletion_nonvacuous",
+      "justification": "Matches lem_deletion with n = m + 1, i.e. n ≥ 1. parts and partOf are used only under hcm, where they are the genuine parts. delVert relabels G − v order-preservingly, which does not change I. Witness bound."
+    },
+    {
+      "claim_id": "cor_lemma1",
+      "is_main": false,
+      "informal_statement": "Corollary 12 (cor:lemma1): Equivalence of Alon et al. Lemma 1 product bound M_F(n) * D_F(n) <= 2^{C(n,2)} with M_F(n) <= 2^{C(n,2) - floor(n^2/4)} for all n >= 0 (F in {K_3, C_odd}), and exact equality for 3 <= n <= 8.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_cor_lemma1",
+      "lean_statement_sha256": "c4b18a93e9ed7249f88f7d764774ff8e23c6700e312ee06c62466e23933ab2ed",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "justification": "Matches cor_lemma1. Non-blocking: both sides of each equivalence are also asserted on their own (here and in paper_upper), so the equivalences add nothing formally beyond the inequalities. The informal claim ledger wording 'holds and is equivalent to' is accurate. No witness is needed."
+    },
+    {
+      "claim_id": "lem_complement",
+      "is_main": false,
+      "informal_statement": "Lemma 13 (lem:complement): Necessary properties of bound-attaining linear triangle codes (dim = C(n,2) - floor(n^2/4)): every such code V is a direct-sum complement of supportSubspace (crossEdges P) for every balanced bipartition P, and maps surjectively onto inside-edge patterns.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_complement",
+      "lean_statement_sha256": "567779fb7069b4bd1d3e6f65394e36387d54dcdecc23b43bfe5aad3ac0a290e5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TriangleFreeCodeCap.paper_complement_nonvacuous",
+      "justification": "Matches lem_complement. IsCompl is the internal direct sum. Uniqueness of the lift follows but is not stated, as in the manuscript. Witness bound."
+    },
+    {
+      "claim_id": "lem_orbit",
+      "is_main": false,
+      "informal_statement": "Lemma 14 (lem:orbit): For an H-invariant bound-attaining linear triangle code V (dim = C(n,2) - floor(n^2/4)) and H-invariant balanced bipartition P, dim(V cap Fix(H)) + orb_H(E_P) = orb_H(all pairs), and orb_H(S) <= orb_H(E_P) for every H-invariant triangle-free edge set S.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_orbit",
+      "lean_statement_sha256": "93873df12844f92894301d81975337ea02653f865a3d1bf07ffedebd47514f23",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TriangleFreeCodeCap.paper_orbit_nonvacuous",
+      "justification": "Matches lem_orbit. orbitCount is applied only to H-invariant sets, where it equals orb_H. The hypotheses allow H to swap the two sides. Witness bound."
+    },
+    {
+      "claim_id": "prop_forbidden",
+      "is_main": false,
+      "informal_statement": "Proposition 15 (prop:forbidden): No bound-attaining (dimension-9) linear triangle code on 7 vertices is invariant under any permutation having a transposition, 3-cycle, or double transposition power.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.no_perm_with_forbidden_pow_n7",
+      "lean_statement_sha256": "44a29c3065444b180d972370ac0423f973676168e8547797cb4dfd5c45fc18c4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TriangleFreeCodeCap.no_perm_with_forbidden_pow_n7_nonvacuous",
+      "justification": "Matches prop_forbidden. k = 0 adds nothing, because the identity is none of the three forms. Witness bound."
+    },
+    {
+      "claim_id": "prop_sevensym",
+      "is_main": false,
+      "informal_statement": "Proposition 16 (prop:sevensym): Bound-attaining (dimension-9) linear triangle codes on 7 vertices invariant under permutations of orders 3, 5, and 6.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_symmetric_seven",
+      "lean_statement_sha256": "48f3aa0380511952a8bc191dadde386dff2e5269e65361851f6b9150de9c6069",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "justification": "Matches prop_sevensym. Only orders are stated, not cycle types, and the three existentials are independent. Closed statement."
+    },
+    {
+      "claim_id": "prop_weights",
+      "is_main": false,
+      "informal_statement": "Proposition 18 (prop:weights), existence form: some bound-attaining (dimension-12) linear triangle code on 8 vertices that contains K_8 and is invariant under some order-7 permutation has the stated exact even weight distribution.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_weights",
+      "lean_statement_sha256": "4d49f4ac17aff1cfb48676042aeffb9e2d874600636ed6c461d55450651da413",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "justification": "Stronger than the quoted Proposition 18: it also asserts the order-7 symmetry and K_8 ∈ V, as the informal claim ledger discloses. The counts sum to 4096 = 2^12 and are symmetric under w ↔ 28 − w. Closed existential."
+    },
+    {
+      "claim_id": "prop_seventypes",
+      "is_main": false,
+      "informal_statement": "Proposition 17 (prop:seventypes): A permutation of 7 vertices leaves some bound-attaining (dimension-9) linear triangle code on 7 vertices invariant if and only if its cycle type is 1^7, 2^3 1, 3^2 1, 5 1^2 or 6 1.",
+      "lean_theorem": "TriangleFreeCodeCapChallenge.paper_seven_types",
+      "lean_statement_sha256": "d2d5d469b1a4308bf115dc1f1a30b71117000eeb8e3710461650e2b5f6e2eec0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "TriangleFreeCodeCap.paper_seven_types_nonvacuous",
+      "justification": "For each π on Fin 7, the left side of the iff asks for some optimal π-invariant binary graph subspace V, which may depend on π. Optimality requires dimension 21 − 12 = 9 and triangles in all nonzero members. Bijective relabeling makes forward closure of finite V equivalent to πV = V. The five multisets retain multiplicities and leave exactly 7, 1, 1, 2 and 1 fixed points respectively, recovering precisely the quoted types and excluding a 7-cycle."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.D_Codd",
+      "kind": "junk_value_api",
+      "justification": "Finset.sup Finset.card over the filtered odd-cycle-free-difference families, in ℕ. The filter contains the empty family and every singleton (the pairwise condition is vacuous), so the sup is attained and at least 1; the bottom value 0 never applies. paper_dual pins the value to 2^⌊n²/4⌋."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.D_K3",
+      "kind": "junk_value_api",
+      "justification": "Finset.sup Finset.card over the filtered triangle-free-difference families. The filter contains the empty family and the singletons, so the sup is a genuine maximum of at least 1. paper_dual pins the value to 2^⌊n²/4⌋."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.IsBalancedPart",
+      "kind": "division_operator",
+      "justification": "n / 2 in ℕ is the intended ⌊n/2⌋. With the disjunction over both color classes, the class sizes are ⌊n/2⌋ and n − ⌊n/2⌋ = ⌈n/2⌉, the standard balanced bipartition."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.IsOptimalLinearTriangleCode",
+      "kind": "division_operator",
+      "justification": "n ^ 2 / 4 in ℕ is the intended m(n) = ⌊n²/4⌋ of the informal claim ledger Notation."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.IsOptimalLinearTriangleCode",
+      "kind": "nat_truncating_sub",
+      "justification": "⌊n²/4⌋ ≤ C(n,2) for every n: n = 0, 1, 2 give 0 ≤ 0, 0 ≤ 0 and 1 ≤ 1, and for n ≥ 2, n²/4 ≤ n(n−1)/2. So the subtraction never truncates. The result is ⌊(n−1)²/4⌋ = 1, 2, 4, 6, 9, 12 for n = 3..8."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.M_Codd",
+      "kind": "junk_value_api",
+      "justification": "Finset.sup Finset.card over the filtered odd-cycle codes. The filter contains the empty family and the singletons, so the sup is a genuine maximum of at least 1, not a default value."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.M_K3",
+      "kind": "junk_value_api",
+      "justification": "Finset.sup Finset.card over the filtered triangle codes. The filter contains the empty family and the singletons, so the sup is a genuine maximum of at least 1, not a default value."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.paper_compression",
+      "kind": "junk_value_api",
+      "justification": "Finset.univ.sup triIndepCount runs over Graph n, a finite type that is nonempty (it contains the zero graph), and triIndepCount ≥ 1. The sup is therefore the attained maximum max_G I(G)."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.paper_cor_lemma1",
+      "kind": "division_operator",
+      "justification": "n ^ 2 / 4 in ℕ is the intended ⌊n²/4⌋."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.paper_cor_lemma1",
+      "kind": "nat_truncating_sub",
+      "justification": "n.choose 2 − n ^ 2 / 4 never truncates, because ⌊n²/4⌋ ≤ C(n,2) for every n (see IsOptimalLinearTriangleCode)."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.paper_deletion",
+      "kind": "nat_truncating_sub",
+      "justification": "2 ^ Q.card ≥ 1, so 2 ^ Q.card − 1 is the true integer difference with no truncation."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.paper_dual",
+      "kind": "division_operator",
+      "justification": "n ^ 2 / 4 in ℕ is the intended ⌊n²/4⌋. Checks at n = 0, 1, 2 give D = 1, 1, 2, as expected."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.paper_lindual",
+      "kind": "division_operator",
+      "justification": "n ^ 2 / 4 in ℕ is the intended m(n) = ⌊n²/4⌋ in both the bound and the equality case."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.paper_lindual_n3",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard returns 0 on infinite sets, but the asserted value is 4, and ncard = 4 forces the set to be finite with exactly 4 elements; Submodule (ZMod 2) (Graph 3) is finite anyway. This matches the hand count of 3 single-edge-annihilator subspaces plus the even-weight subspace."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.paper_symmetry",
+      "kind": "modulo_operator",
+      "justification": "n % 2 = 1 in ℕ means exactly that n is odd, matching 'n ≥ 7 and n is odd'."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.paper_upper",
+      "kind": "division_operator",
+      "justification": "n ^ 2 / 4 in ℕ is the intended ⌊n²/4⌋."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.paper_upper",
+      "kind": "nat_truncating_sub",
+      "justification": "n.choose 2 − n ^ 2 / 4 never truncates, because ⌊n²/4⌋ ≤ C(n,2) for every n."
+    },
+    {
+      "declaration": "TriangleFreeCodeCapChallenge.permGraph",
+      "kind": "division_operator",
+      "justification": "Flagged as Inv.inv on Equiv.Perm. π⁻¹ is the group inverse, a genuine permutation with no junk value, and G(π⁻¹ e) is the standard left action of π on labeled graphs."
+    }
+  ],
+  "shipped_source_files": 15
+}

@@ -4,28 +4,23 @@ version: "v0.4"
 project:
   name: "Triangle Codes of Graphs: Exact Values on Seven and Eight Vertices, and the Dual Problem on n Vertices"
   description: >-
-    Unconditional Lean 4 (v4.35.0) + Mathlib formalization establishing exact
-    Alon–Gujgiczer–Körner–Milojević–Simonyi (SIDMA 2023) graph-code capacities
-    M_{K_3}(7) = M_{C_odd}(7) = 512 and M_{K_3}(8) = M_{C_odd}(8) = 4096 via
-    explicit GF(2)-linear triangle codes, the exact all-n dual capacities
-    D_{K_3}(n) = D_{C_odd}(n) = 2^{floor(n^2/4)} for every n >= 0 (via Kleitman
-    compression, Zykov symmetrization, and vertex deletion), uniqueness of
-    balanced complete bipartite subgraph spaces among extremal linear
-    triangle-free families for all n != 3 (plus exact 4-family classification
-    at n = 3), all-n symmetry no-go theorems for optimal linear triangle codes
-    (no transposition for n >= 5, no 3-cycle for n >= 6, no double
-    transposition for odd n >= 7), and two non-isomorphic order-7-symmetric
-    optimal linear triangle codes on 8 vertices. Main results in the companion
-    paper: 5 of 5 in Lean 4 (100%) · 5 of 5 abstract claims in Lean 4 (100%) ·
-    16 of 17 all numbered claims in Lean 4 (94%) · 1 by external certificate
-    (Proposition prop:seventypes, excluding a 7-cycle symmetry at n = 7 over
-    10,660 submodules in recompute.py) · 0 by written proof. All 17 compared
-    paper-level theorems (backed by 341 audited declarations across
-    TriangleFreeCodeCap.PaperMaxLean) compile with zero sorry,
-    zero native_decide, and Lean's standard axioms only. Whether M_{K_3}(n) =
-    2^{C(n,2) - floor(n^2/4)} holds for n >= 9 remains open. Companion working
-    paper and verification archives are hosted at
-    https://mathdiscoveries.org/results/alon-korner-triangle-free-code-capacity.
+    Lean 4 + Mathlib formalization of exact triangle-code and odd-cycle-code
+    capacities of graphs, as defined by Alon, Gujgiczer, Körner, Milojević and
+    Simonyi. Proves M_{K_3}(7) = M_{C_odd}(7) = 512 and M_{K_3}(8) =
+    M_{C_odd}(8) = 4096 via explicit GF(2)-linear triangle codes, and the dual
+    values D_{K_3}(n) = D_{C_odd}(n) = 2^{floor(n^2/4)} for every n >= 0.
+    Also proves that for n != 3 the largest linear triangle-free families are
+    exactly the subgraph spaces of balanced complete bipartite graphs, that no
+    bound-attaining linear triangle code (dim = C(n,2) - floor(n^2/4)) is
+    invariant under a transposition (n >= 5), a 3-cycle (n >= 6) or a double
+    transposition (odd n >= 7), that two non-isomorphic order-7-symmetric
+    bound-attaining codes exist on 8 vertices, and classifies the cycle types
+    on 7 vertices leaving some bound-attaining code invariant. The 18 compared
+    theorems cover all 17 of the companion paper's 17 numbered claims,
+    including all 5 of 5 main theorems, proved sorry-free with standard axioms
+    only in the implementation library (the standalone specification holds 18
+    intentional placeholders). The case n >= 9 remains open.
+    https://mathdiscoveries.org/results/alon-korner-triangle-free-code-capacity
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -34,7 +29,7 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05D05", "05C35", "94B05", "68V20"]
+  msc2020: ["05D05", "05C35", "94B05"]
 
 sources:
   - title: "Triangle Codes of Graphs: Exact Values on Seven and Eight Vertices, and the Dual Problem on n Vertices"
@@ -42,17 +37,23 @@ sources:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/alon-korner-triangle-free-code-capacity"
     type: paper
-    location: "Companion page, Draft 2 working paper (19 pp.), verification archives, and prior-work notes at https://mathdiscoveries.org/results/alon-korner-triangle-free-code-capacity"
+    location: "https://mathdiscoveries.org/results/alon-korner-triangle-free-code-capacity"
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      The companion Draft 2 paper states and proves all 17 numbered claims;
-      16 of 17 (including all 5 of 5 main results and all 5 of 5 abstract
-      claims) are formalized unconditionally in this Lean 4 package, and 1
-      supporting proposition (prop:seventypes, 7-cycle exclusion at n = 7)
-      rests on recompute.py. Generated and checked by AI systems built
-      and directed by Tyler B. Hughes. No human mathematician has yet refereed
-      the proof.
+      The companion paper (version 2, 2026-11-28, 19 pages; statement numbers
+      below follow it). It states and proves in writing 17 numbered claims
+      (Theorems 1-5, Propositions 7, 8 and 15-18, Lemmas 9-11, 13 and 14, and
+      Corollary 12). This package compares all 17 of them in Lean, including
+      all 5 of 5 main theorems, through 18 compared theorems (Theorem 3
+      contributes a second theorem for its n = 3 case). For Proposition 17
+      (the cycle types of permutations of 7 vertices that leave some
+      bound-attaining linear triangle code of dimension C(7,2) - floor(7^2/4) = 9
+      invariant) the paper's 7-cycle case uses an
+      exhaustive enumeration of 10,660 submodules; the Lean proof instead
+      decomposes the graph space under the 7-cycle and checks the remaining
+      cases in the kernel. AI systems generated and checked this work. No
+      human mathematician has yet refereed the proof.
   - title: "Structured codes of graphs"
     authors:
       - "Noga Alon"
@@ -62,83 +63,130 @@ sources:
       - "Gábor Simonyi"
     id: "https://arxiv.org/abs/2202.06810"
     type: paper
-    location: "SIAM J. Discrete Math. (SIDMA) 37 (2023), 379-403; arXiv:2202.06810"
+    location: "SIAM J. Discrete Math. 37 (2023), 379-403; arXiv:2202.06810"
     relationship: background
     note: >-
       Read in full as arXiv:2202.06810v3 (journal version numbering not
       compared). Introduces M_F(n) and D_F(n), proves Lemma 1 and Proposition 9
       (bipartite upper bound), establishes M_{K_3}(n) for 3 <= n <= 6 and
       M_{C_odd}(7) = 2^9, and poses Problem 4 on equality for larger n.
-  - title: "A remark on the number of edge colorings of graphs"
-    authors:
-      - "József Balogh"
-    id: "https://doi.org/10.1016/j.ejc.2004.12.004"
-    type: paper
-    location: "European J. Combin. 27 (2006), 565-573"
-    relationship: background
-    note: >-
-      Abstract and secondary description read; full article unread [to check].
-      Implies the dual bound I(G) <= 2^{floor(n^2/4)} for sufficiently large n;
-      our Lean proof establishes it unconditionally for every n >= 0.
-  - title: "Extremal Betti numbers and persistence in flag complexes"
-    authors:
-      - "Lies Beers"
-      - "Magnus Bakke Botnan"
-    id: "https://arxiv.org/abs/2502.21294"
-    type: paper
-    location: "arXiv:2502.21294 (2025)"
-    relationship: background
-    note: >-
-      Partially read (Sections 1, 3 through Theorem 10, parts of Section 6)
-      [to check]. Bounds the first Betti number of flag complexes on n vertices
-      by floor(n^2/4); our Lean library proves the graph-family linear dual
-      bound and n != 3 uniqueness directly via Mantel's theorem.
-  - title: "Vraagstuk XXVIII"
-    authors:
-      - "Willem Mantel"
-    id: "https://zbmath.org/2643703"
-    type: paper
-    location: "Wiskundige Opgaven 10 (1907), 60-61 (JFM 38.0270.01)"
-    relationship: background
-    note: >-
-      Historical reference unread in print [to check]. Mantel's theorem and its
-      exact balanced-bipartite equality case are proved self-contained inside
-      TriangleFreeCodeCap/LinearDual.lean.
   - title: "Graph-codes: questions, results and methods"
     authors:
       - "Noga Alon"
     id: "https://doi.org/10.1007/s11537-026-2536-1"
     type: paper
-    location: "Japanese Journal of Mathematics (2026)"
+    location: "Jpn. J. Math. 21 (2026), 1-20; doi:10.1007/s11537-026-2536-1"
     relationship: background
-    note: >-
-      Author's copy, local-properties section only [to check]. Notes exact
-      graph-code sizes remain open even for triangles.
+    note: "Survey of graph codes; metadata and abstract verified on publisher page (article paywalled)."
   - title: "Phase transitions of structured codes of graphs"
     authors:
-      - "Bo Bai"
-      - "Yu Gao"
-      - "Jie Ma"
-      - "Yuze Wu"
+      - "B. Bai"
+      - "Y. Gao"
+      - "J. Ma"
+      - "Y. Wu"
     id: "https://arxiv.org/abs/2307.08266"
     type: paper
     location: "arXiv:2307.08266 (2023)"
     relationship: background
-    note: >-
-      Introduction and Section 2 only [to check]. Asymptotic results on
-      structured graph codes.
+    note: "Read in full as arXiv:2307.08266v1; asymptotic rate results for structured graph codes."
+  - title: "A remark on the number of edge colorings of graphs"
+    authors:
+      - "József Balogh"
+    id: "https://doi.org/10.1016/j.ejc.2004.12.004"
+    type: paper
+    location: "European J. Combin. 27 (2006), 565-573; doi:10.1016/j.ejc.2004.12.004"
+    relationship: background
+    note: "Large-n bound 2^{t_k(n)} on forbidden-pattern two-colorings (abstract and survey cross-check; paywalled)."
+  - title: "Extremal Betti numbers and persistence in flag complexes"
+    authors:
+      - "L. Beers"
+      - "M. B. Botnan"
+    id: "https://arxiv.org/abs/2502.21294"
+    type: paper
+    location: "arXiv:2502.21294 (2025)"
+    relationship: background
+    note: "Read in full as arXiv:2502.21294v1; extremal Betti numbers of flag complexes."
+  - title: "A framework for the generalised Erdos-Rothschild problem and a resolution of the dichromatic triangle case"
+    authors:
+      - "P. Gupta"
+      - "Y. Pehova"
+      - "E. Powierski"
+      - "K. Staden"
+    id: "https://arxiv.org/abs/2502.12291"
+    type: paper
+    location: "arXiv:2502.12291 (2025)"
+    relationship: background
+    note: "Read in full as arXiv:2502.12291v1; generalised Erdos-Rothschild survey and Zykov symmetrisation."
+  - title: "Edge-colorings avoiding patterns in a triangle"
+    authors:
+      - "C. Hoppen"
+      - "H. Lefmann"
+      - "D. R. Schmidt"
+    id: "https://arxiv.org/abs/2209.06991"
+    type: paper
+    location: "arXiv:2209.06991 (2022)"
+    relationship: background
+    note: "Read in full as arXiv:2209.06991v1; pattern-avoiding edge-colorings for large n."
+  - title: "Convex hulls of f- and beta-vectors"
+    authors:
+      - "Dmitry N. Kozlov"
+    id: "https://doi.org/10.1007/PL00009326"
+    type: paper
+    location: "Discrete Comput. Geom. 18 (1997), 421-431; doi:10.1007/PL00009326"
+    relationship: background
+    note: "Read in full; Theorem 3.4 on convex hulls of beta-vectors of flag complexes."
+  - title: "Vraagstuk XXVIII"
+    authors:
+      - "Willem Mantel"
+    id: "https://zbmath.org/2643703"
+    type: paper
+    location: "Wiskundige Opgaven 10 (1907), 60-61; JFM 38.0270.01"
+    relationship: background
+    note: "zbMATH Open record JFM 38.0270.01 checked (original print not read); sharp triangle-free edge bound and balanced complete bipartite equality case invoked in Theorem 3 (proved self-contained in LinearDual.lean)."
+  - title: "Triangle-independent sets vs. cuts"
+    authors:
+      - "S. Norin"
+      - "Y. R. Sun"
+    id: "https://arxiv.org/abs/1602.04370"
+    type: paper
+    location: "arXiv:1602.04370 (2016)"
+    relationship: background
+    note: "Read in full as arXiv:1602.04370v1; triangle-independent edge sets."
+  - title: "The Erdos-Rothschild problem on edge-colourings with forbidden monochromatic cliques"
+    authors:
+      - "O. Pikhurko"
+      - "K. Staden"
+      - "Z. B. Yilma"
+    id: "https://arxiv.org/abs/1605.05074"
+    type: paper
+    location: "Math. Proc. Cambridge Philos. Soc. 163 (2017), 341-356; arXiv:1605.05074"
+    relationship: background
+    note: "Read in full as arXiv:1605.05074v2; Zykov symmetrisation with product decomposition."
+  - title: "Upper bounds for linear graph codes"
+    authors:
+      - "Leo Versteegen"
+    id: "https://arxiv.org/abs/2310.19891"
+    type: paper
+    location: "arXiv:2310.19891 (2023/2024)"
+    relationship: background
+    note: "Read in full as arXiv:2310.19891v2; upper bounds and comparisons for linear vs. general graph codes."
 
 related_formalizations: []
 
 status:
   scope: >-
-    5 of 5 main results (100%) and 16 of 17 all numbered claims (94%) of the
-    companion Draft 2 paper are unconditionally verified in pure-kernel Lean 4
-    + Mathlib (TriangleFreeCodeCap.PaperMaxLean, 341/341 declarations audited
-    with zero sorry, zero native_decide, standard axioms only). 1 supporting
-    proposition (prop:seventypes, excluding a 7-cycle symmetry at n = 7 over
-    10,660 submodules) remains certificate-only in recompute.py; 0 claims
-    remain written-only. Exact values of M_{K_3}(n) for n >= 9 stay open.
+    Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
+    sorry, zero native_decide). Coverage by this package's Palomar comparison:
+    all 17 of the companion paper's 17 numbered claims are compared in Lean in
+    full through 18 compared theorems: all 5 of 5 main theorems (Theorems 1-5,
+    with Theorem 3's n = 3 case as a separate compared theorem), Propositions
+    7, 8 and 15-18, Lemmas 9, 10, 11, 13 and 14, and Corollary 12. The axiom
+    reports in TriangleFreeCodeCap/VerifyDraft2.lean (348 declarations) and
+    TriangleFreeCodeCap/Verify.lean (351 declarations across the whole library,
+    including the Proposition 17 module TriangleFreeCodeCap/SevenTypes.lean)
+    cover the declarations behind these results.
+    No result rests on a written proof alone. Exact values of M_{K_3}(n) for
+    n >= 9 remain open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -147,24 +195,24 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI systems built and directed by Tyler B. Hughes"
-      tool_setup: "AI systems built and directed by Tyler B. Hughes."
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and pure-kernel Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel and independent Palomar Comparator verification runs after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 16 Lean-verified claims (all 5 main results). One supporting proposition (prop:seventypes, excluding a 7-cycle symmetry at n = 7 over 10,660 submodules) stays outside Lean as a deterministic Python replay in the companion verification archive."
+  divergences: "All 17 numbered claims of the companion paper are compared in Lean. For Proposition 18 (paper_weights), the compared Lean theorem states a strengthened existence form requiring the witnessing bound-attaining (dimension-12) linear triangle code on 8 vertices to also be invariant under an order-7 permutation and contain K_8, matching TriangleFreeCodeCap/fidelity.json."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review agents directed by Tyler B. Hughes (cross-family blind statement-fidelity audits and blind refereeing)"
-  notes: "All 341 declarations in TriangleFreeCodeCap.PaperMaxLean audited via VerifyDraft2.lean (zero sorry, zero native_decide, standard axioms only). All 16 paper-to-Lean statements graded exact in independent cross-family statement-fidelity audits (OpenAI on Draft 1's 10 statements; Anthropic on Draft 2's 6 additive dual statements). Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline after this package is submitted. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Exposes 18 compared theorem specifications in Challenge.lean (which intentionally holds Palomar Comparator sorry placeholders) proved in Solution.lean and the audited TriangleFreeCodeCap library declarations listed in TriangleFreeCodeCap/Verify.lean (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only); comparator.json restricts all 18 compared theorems to the standard axioms, and Palomar submission and Comparator verification of Solution.lean against Challenge.lean are pending. An automated statement-fidelity assessment mapped the 18 formal Lean theorem statements and the definitions of graphs on [n], triangle and odd-cycle codes, the capacities M_{K_3}, M_{C_odd}, D_{K_3} and D_{C_odd}, linear triangle codes and permutation invariance against their informal mathematical statements in the companion paper; the pinned TriangleFreeCodeCap/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references (TriangleFreeCodeCap/Sanity.lean), and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "TriangleFreeCodeCapChallenge"
@@ -176,32 +224,34 @@ alignment:
     - name: "paper_lindual"
       informal: "Theorem 3 (thm:lindual): Every linear triangle-free graph family S on n vertices has dim S <= floor(n^2/4), and for n != 3 equality holds iff S is the family of all subgraphs of a balanced complete bipartite graph."
     - name: "paper_lindual_n3"
-      informal: "Remark 1 & Section 3.3 exact n = 3 classification: the four 2-dimensional linear triangle-free graph families on 3 vertices are the three balanced bipartite subgraph spaces and the distinct subspace evenWeightSubspace 3."
+      informal: "Theorem 3, case n = 3 (Section 3.3, after the proof of Theorem 3): the four 2-dimensional linear triangle-free graph families on 3 vertices are the three balanced bipartite subgraph spaces and the distinct subspace evenWeightSubspace 3."
     - name: "paper_symmetry"
-      informal: "Theorem 4 (thm:symmetry): No optimal linear triangle code on n vertices is invariant under a transposition (n >= 5), a 3-cycle (n >= 6), or a product of two disjoint transpositions (odd n >= 7)."
+      informal: "Theorem 4 (thm:symmetry): No bound-attaining linear triangle code on n vertices (dim = C(n,2) - floor(n^2/4)) is invariant under a transposition (n >= 5), a 3-cycle (n >= 6), or a product of two disjoint transpositions (odd n >= 7)."
     - name: "paper_two_codes"
-      informal: "Theorem 5 (thm:twocodes): Existence of an order-7 permutation pi on 8 vertices and two non-isomorphic pi-invariant optimal linear triangle codes V and W both containing K_8, with weightCount V 4 = 7 and weightCount W 4 = 0."
+      informal: "Theorem 5 (thm:twocodes): Existence of an order-7 permutation pi on 8 vertices and two non-isomorphic pi-invariant bound-attaining (dimension-12) linear triangle codes V and W both containing K_8, with weightCount V 4 = 7 and weightCount W 4 = 0."
     - name: "paper_upper"
-      informal: "Proposition 6 (prop:upper): For all n >= 0, M_{K_3}(n) <= M_{C_odd}(n) <= 2^{C(n,2) - floor(n^2/4)}, with equality whenever an optimal linear triangle code exists."
+      informal: "Proposition 7 (prop:upper): For all n >= 0, M_{K_3}(n) <= M_{C_odd}(n) <= 2^{C(n,2) - floor(n^2/4)}, with equality whenever a bound-attaining linear triangle code (dim = C(n,2) - floor(n^2/4)) exists."
     - name: "paper_small"
-      informal: "Proposition 7 (prop:small): Exact values M_{K_3}(n) = M_{C_odd}(n) = 2, 4, 16, 64 for n = 3, 4, 5, 6."
+      informal: "Proposition 8 (prop:small): Exact values M_{K_3}(n) = M_{C_odd}(n) = 2, 4, 16, 64 for n = 3, 4, 5, 6."
     - name: "paper_compression"
-      informal: "Lemma 8 (lem:compression): Kleitman downward compression identity D_{K_3}(n) = max_G I(G) over all graphs G on n vertices."
+      informal: "Lemma 9 (lem:compression): Kleitman downward compression identity D_{K_3}(n) = max_G I(G) over all graphs G on n vertices."
     - name: "paper_zykov"
-      informal: "Lemma 9 (lem:zykov): Zykov symmetrization: for every n >= 0, some complete multipartite graph on n vertices attains max_G I(G)."
+      informal: "Lemma 10 (lem:zykov): Zykov symmetrization: for every n >= 0, some complete multipartite graph on n vertices attains max_G I(G)."
     - name: "paper_deletion"
-      informal: "Lemma 10 (lem:deletion): Vertex deletion inequality I(G) <= (1 + sum_{Q != P_v} (2^|Q| - 1)) * I(G - v) for every complete multipartite graph G on m + 1 vertices and every vertex v."
+      informal: "Lemma 11 (lem:deletion): Vertex deletion inequality I(G) <= (1 + sum_{Q != P_v} (2^|Q| - 1)) * I(G - v) for every complete multipartite graph G on m + 1 vertices and every vertex v."
     - name: "paper_cor_lemma1"
-      informal: "Corollary 11 (cor:lemma1): Equivalence of Alon et al. Lemma 1 product bound M_F(n) * D_F(n) <= 2^{C(n,2)} with M_F(n) <= 2^{C(n,2) - floor(n^2/4)} for all n >= 0 (F in {K_3, C_odd}), and exact equality for 3 <= n <= 8."
+      informal: "Corollary 12 (cor:lemma1): Equivalence of Alon et al. Lemma 1 product bound M_F(n) * D_F(n) <= 2^{C(n,2)} with M_F(n) <= 2^{C(n,2) - floor(n^2/4)} for all n >= 0 (F in {K_3, C_odd}), and exact equality for 3 <= n <= 8."
     - name: "paper_complement"
-      informal: "Lemma 12 (lem:complement): Every optimal linear triangle code V is a direct-sum complement of supportSubspace (crossEdges P) for every balanced bipartition P, and maps surjectively onto inside-edge patterns."
+      informal: "Lemma 13 (lem:complement): Necessary properties of bound-attaining linear triangle codes (dim = C(n,2) - floor(n^2/4)): every such code V is a direct-sum complement of supportSubspace (crossEdges P) for every balanced bipartition P, and maps surjectively onto inside-edge patterns."
     - name: "paper_orbit"
-      informal: "Lemma 13 (lem:orbit): For an H-invariant optimal linear triangle code V and H-invariant balanced bipartition P, dim(V cap Fix(H)) + orb_H(E_P) = orb_H(all pairs), and orb_H(S) <= orb_H(E_P) for every H-invariant triangle-free edge set S."
+      informal: "Lemma 14 (lem:orbit): For an H-invariant bound-attaining linear triangle code V (dim = C(n,2) - floor(n^2/4)) and H-invariant balanced bipartition P, dim(V cap Fix(H)) + orb_H(E_P) = orb_H(all pairs), and orb_H(S) <= orb_H(E_P) for every H-invariant triangle-free edge set S."
     - name: "no_perm_with_forbidden_pow_n7"
-      informal: "Proposition 14 (prop:forbidden): No optimal linear triangle code on 7 vertices is invariant under any permutation having a transposition, 3-cycle, or double transposition power."
+      informal: "Proposition 15 (prop:forbidden): No bound-attaining (dimension-9) linear triangle code on 7 vertices is invariant under any permutation having a transposition, 3-cycle, or double transposition power."
     - name: "paper_symmetric_seven"
-      informal: "Proposition 15 (prop:sevensym): Optimal linear triangle codes on 7 vertices invariant under permutations of orders 3, 5, and 6."
+      informal: "Proposition 16 (prop:sevensym): Bound-attaining (dimension-9) linear triangle codes on 7 vertices invariant under permutations of orders 3, 5, and 6."
     - name: "paper_weights"
-      informal: "Proposition 17 (prop:weights): Exact even weight distribution of the order-7-symmetric optimal linear triangle code on 8 vertices."
+      informal: "Proposition 18 (prop:weights), existence form: some bound-attaining (dimension-12) linear triangle code on 8 vertices that contains K_8 and is invariant under some order-7 permutation has the stated exact even weight distribution."
+    - name: "paper_seven_types"
+      informal: "Proposition 17 (prop:seventypes): A permutation of 7 vertices leaves some bound-attaining (dimension-9) linear triangle code on 7 vertices invariant if and only if its cycle type is 1^7, 2^3 1, 3^2 1, 5 1^2 or 6 1."
 
-acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Noga Alon, József Balogh, Lies Beers, and Willem Mantel and cited authors in sources."
+acknowledgements: "Built on Lean 4 and Mathlib."

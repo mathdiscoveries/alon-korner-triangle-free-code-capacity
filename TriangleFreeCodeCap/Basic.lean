@@ -1,5 +1,11 @@
 module
 
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Data.Sym.Sym2
 public import Mathlib.Data.Finset.Sym
@@ -46,9 +52,10 @@ formalizing the Alon–Gujgiczer–Körner–Milojević–Simonyi (SIAM J. Discr
      `(insideEdges P).card = n.choose 2 - n ^ 2 / 4 = (n / 2).choose 2 + ((n + 1) / 2).choose 2`.
    - Exact capacities `M_K3 n` and `M_Codd n` satisfy
      `M_K3 n ≤ M_Codd n ≤ 2 ^ (n.choose 2 - n ^ 2 / 4)` for all `n : ℕ`.
-5. **Direct-sum complement characterization of optimal linear codes:**
-   - Every optimal linear triangle code `V` is complementary to `supportSubspace (crossEdges P)`
-     for every balanced bipartition `P`, and projects surjectively onto all inside-edge patterns.
+5. **Necessary direct-sum complement and inside-projection properties of bound-attaining linear triangle codes (`dim = C(n,2) - floor(n^2/4)`):**
+   - Every bound-attaining linear triangle code `V` (`IsOptimalLinearTriangleCode V`) is complementary
+     to `supportSubspace (crossEdges P)` for every balanced bipartition `P`, and projects
+     surjectively onto all inside-edge patterns.
 -/
 
 @[expose] public section
@@ -840,7 +847,7 @@ theorem M_K3_and_M_Codd_eq_of_optimal_linear {n : ℕ}
   have hle3 : M_Codd n ≤ 2 ^ (n.choose 2 - n ^ 2 / 4) := M_Codd_le_bipartiteBound n
   exact ⟨le_antisymm (le_trans hle2 hle3) hle1, le_antisymm hle3 (le_trans hle1 hle2)⟩
 
-/-! ## Section 5: Direct-Sum Complement Characterization of Optimal Linear Codes -/
+/-! ## Section 5: Necessary Direct-Sum Complement Properties of Bound-Attaining Linear Triangle Codes -/
 
 lemma inf_crossSubspace_eq_bot_of_isLinearTriangleCode {n : ℕ} (P : Fin n → Bool)
     {V : Submodule (ZMod 2) (Graph n)} (hV : IsLinearTriangleCode V) :
@@ -850,8 +857,8 @@ lemma inf_crossSubspace_eq_bot_of_isLinearTriangleCode {n : ℕ} (P : Fin n → 
   by_contra hnz
   exact not_hasTriangle_of_isBipartite (isBipartite_of_mem_crossSubspace hGB) (hV G hGV hnz)
 
-/-- Every optimal linear triangle code `V` is a direct-sum complement to the cross-edge subspace
-of ANY balanced bipartition `P`. -/
+/-- Every bound-attaining linear triangle code `V` (`IsOptimalLinearTriangleCode V`) is a
+direct-sum complement to the cross-edge subspace of ANY balanced bipartition `P`. -/
 theorem isCompl_crossSubspace_of_optimal {n : ℕ} {P : Fin n → Bool} (hbal : IsBalancedPart P)
     {V : Submodule (ZMod 2) (Graph n)} (hopt : IsOptimalLinearTriangleCode V) :
     IsCompl V (supportSubspace (crossEdges P)) := by
@@ -867,8 +874,9 @@ theorem isCompl_crossSubspace_of_optimal {n : ℕ} {P : Fin n → Bool} (hbal : 
     omega
   exact ⟨disjoint_iff.mpr hinf, codisjoint_iff.mpr hsup⟩
 
-/-- On an optimal linear triangle code `V`, projection onto the inside edges of ANY balanced
-bipartition `P` is surjective onto all `2 ^ (n.choose 2 - n ^ 2 / 4)` inside-edge patterns. -/
+/-- On a bound-attaining linear triangle code `V` (`IsOptimalLinearTriangleCode V`), projection
+onto the inside edges of ANY balanced bipartition `P` is surjective onto all
+`2 ^ (n.choose 2 - n ^ 2 / 4)` inside-edge patterns. -/
 theorem insideProj_surjective_of_optimal {n : ℕ} {P : Fin n → Bool} (hbal : IsBalancedPart P)
     {V : Submodule (ZMod 2) (Graph n)} (hopt : IsOptimalLinearTriangleCode V) :
     ∀ f : { e : UEdge n // e ∈ insideEdges P } → ZMod 2, ∃ G ∈ V, insideProj P G = f := by

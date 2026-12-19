@@ -1,5 +1,11 @@
 module
 
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+
 public import TriangleFreeCodeCap.Basic
 public import TriangleFreeCodeCap.SymmetryNoGo
 
@@ -20,15 +26,17 @@ Every finite verification in this module executes strictly in Lean's pure kernel
 2. **Small printed cases (`n = 3, 4, 5, 6`):**
    - `M_K3 3 = 2`, `M_K3 4 = 4`, `M_K3 5 = 16`, `M_K3 6 = 64` (and matching `M_Codd`),
      each attained by an explicit systematic linear triangle code.
-3. **Headline `n = 7` (`R21-4-1`, `basis7.txt`):**
+3. **Headline `n = 7` (`basis7.txt`):**
    - Exact 9-vector basis from `candidates.json` (`dim = 9`, `512` distinct graphs, every
-     nonzero codeword contains a triangle), settling Alon–Gujgiczer–Körner–Milojević–Simonyi
-     (SIDMA 2023, p. 395): **`M_K3 7 = 512`** and **`M_Codd 7 = 512`**.
+     nonzero codeword contains a triangle): Alon–Gujgiczer–Körner–Milojević–Simonyi
+     (SIDMA 2023, p. 395) established **`M_Codd 7 = 512`**, while this seven-vertex
+     contribution determines the triangle-code value **`M_K3 7 = 512`** and provides an
+     explicit 9-dimensional linear triangle-code witness attaining both.
 4. **Symmetric `n = 7` optimal linear triangle codes:**
    - `code7_z3` (invariant under `(0 1 2)(4 5 6)` of order `3`),
    - `code7_c5` (invariant under `(0 1 2 3 4)` of order `5`),
    - `code7_c6` (invariant under `(0 1 2 3 4 5)` of order `6`).
-5. **Headline `n = 8` (`R21-4-1`, `basis8_c7.txt`) & Exact Structural Theorems:**
+5. **Headline `n = 8` (`basis8_c7.txt`) & Exact Structural Theorems:**
    - Exact 12-vector basis from `candidates.json` (`dim = 12`, `4,096` distinct graphs),
      proving **`M_K3 8 = 4096`** and **`M_Codd 8 = 4096`**.
    - Exact invariance under the 7-cycle `σ₇ = (0 1 2 3 4 5 6)(7)` of order `7`.
@@ -1286,7 +1294,7 @@ theorem M_Codd_six : M_Codd 6 = 64 := (M_K3_and_M_Codd_eq_of_optimal_linear code
 def pivots7 : Fin 9 → ℕ × ℕ :=
   ![(0, 1), (0, 2), (1, 2), (3, 4), (3, 5), (3, 6), (4, 5), (4, 6), (5, 6)]
 
-/-- Exact 9-graph basis printed in `R21-4-1` (`basis7.txt`). -/
+/-- Exact 9-graph basis printed in the companion paper (`basis7.txt`). -/
 def basis7_main : Fin 9 → GMask :=
   ![GMask.ofEdges [(0, 1), (0, 4), (1, 4)],
     GMask.ofEdges [(0, 2), (0, 5), (0, 6), (2, 6)],
@@ -1311,7 +1319,7 @@ theorem code7_main_card : (submoduleFinset code7_main).card = 512 := by
 theorem code7_main_isTriangleCode : IsTriangleCode (submoduleFinset code7_main) :=
   (isLinearTriangleCode_iff_isTriangleCode code7_main).mp code7_main_optimal.1
 
-/-- **Headline Theorem (`R21-4-1`, `n = 7`):** Settles Alon–Gujgiczer–Körner–Milojević–Simonyi
+/-- **Headline Theorem (`n = 7`):** Settles Alon–Gujgiczer–Körner–Milojević–Simonyi
 (SIDMA 2023, p. 395): `M_K3(7) = 2^9 = 512`. -/
 theorem M_K3_seven : M_K3 7 = 512 :=
   (M_K3_and_M_Codd_eq_of_optimal_linear code7_main_optimal).1
@@ -1438,7 +1446,7 @@ def pivots8 : Fin 12 → ℕ × ℕ :=
   ![(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3),
     (4, 5), (4, 6), (4, 7), (5, 6), (5, 7), (6, 7)]
 
-/-- Exact 12-graph `Z_7`-invariant basis printed in `R21-4-1` (`basis8_c7.txt`). -/
+/-- Exact 12-graph basis of the `Z_7`-invariant code `code8_c7` printed in the companion paper (`basis8_c7.txt`). -/
 def basis8_c7 : Fin 12 → GMask :=
   ![GMask.ofEdges [(0, 1), (0, 5), (1, 5), (3, 7)],
     GMask.ofEdges [(0, 2), (0, 5), (0, 6), (1, 6), (1, 7), (2, 4), (2, 5), (3, 4), (3, 5), (3, 7)],
@@ -1469,11 +1477,11 @@ theorem code8_c7_card : (submoduleFinset code8_c7).card = 4096 := by
 theorem code8_c7_isTriangleCode : IsTriangleCode (submoduleFinset code8_c7) :=
   (isLinearTriangleCode_iff_isTriangleCode code8_c7).mp code8_c7_optimal.1
 
-/-- **Headline Theorem (`R21-4-1`, `n = 8`):** Exact triangle-code capacity `M_K3(8) = 2^12 = 4096`. -/
+/-- **Headline Theorem (`n = 8`):** Exact triangle-code capacity `M_K3(8) = 2^12 = 4096`. -/
 theorem M_K3_eight : M_K3 8 = 4096 :=
   (M_K3_and_M_Codd_eq_of_optimal_linear code8_c7_optimal).1
 
-/-- **Headline Corollary (`R21-4-1`, `n = 8`):** Exact odd-cycle-code capacity `M_Codd(8) = 4096`. -/
+/-- **Headline Corollary (`n = 8`):** Exact odd-cycle-code capacity `M_Codd(8) = 4096`. -/
 theorem M_Codd_eight : M_Codd 8 = 4096 :=
   (M_K3_and_M_Codd_eq_of_optimal_linear code8_c7_optimal).2
 

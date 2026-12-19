@@ -1,5 +1,11 @@
 module
 
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+
 public import TriangleFreeCodeCap.PaperDraft1
 public import TriangleFreeCodeCap.LinearDual
 public import TriangleFreeCodeCap.DualCapacity
@@ -47,21 +53,29 @@ theorem paper_lindual (n : ℕ) (S : Submodule (ZMod 2) (Graph n))
 
 /-- **Exact `n = 3` classification (Remark `rem:scope` & Section `ssec:lindual`):**
 At `n = 3`, the extremal linear triangle-free families of dimension `2` are precisely the
-balanced bipartite subgraph spaces together with the distinct subspace `evenWeightSubspace 3`
-of all even-weight graphs on 3 vertices. -/
+balanced bipartite subgraph spaces (the subgraphs of the paths with two edges, each triangle-free
+of dimension `2`) together with the distinct subspace `evenWeightSubspace 3` of all even-weight
+graphs on 3 vertices, and there are exactly four of them. -/
 theorem paper_lindual_n3 :
     (∀ S : Submodule (ZMod 2) (Graph 3), IsLinearTriangleFreeFamily S →
       (Module.finrank (ZMod 2) S = 2 ↔
         (∃ P : Fin 3 → Bool, IsBalancedPart P ∧ S = supportSubspace (crossEdges P)) ∨
         S = evenWeightSubspace 3)) ∧
+    (∀ P : Fin 3 → Bool, IsBalancedPart P →
+      IsLinearTriangleFreeFamily (supportSubspace (crossEdges P)) ∧
+      Module.finrank (ZMod 2) (supportSubspace (crossEdges P)) = 2) ∧
     IsLinearTriangleFreeFamily (evenWeightSubspace 3) ∧
     Module.finrank (ZMod 2) (evenWeightSubspace 3) = 2 ∧
     (∀ P : Fin 3 → Bool, IsBalancedPart P →
-      evenWeightSubspace 3 ≠ supportSubspace (crossEdges P)) :=
+      evenWeightSubspace 3 ≠ supportSubspace (crossEdges P)) ∧
+    {S : Submodule (ZMod 2) (Graph 3) |
+      IsLinearTriangleFreeFamily S ∧ Module.finrank (ZMod 2) S = 2}.ncard = 4 :=
   ⟨fun _ hS => linearDual_extremal_n3_iff hS,
+    fun P hbal => ⟨crossSubspace_isLinearTriangleFree P, finrank_crossSubspace_three hbal⟩,
     evenWeightSubspace_three_isLinearTriangleFree,
     finrank_evenWeightSubspace_three,
-    evenWeightSubspace_three_ne_crossSubspace⟩
+    evenWeightSubspace_three_ne_crossSubspace,
+    ncard_linearTriangleFree_dim_two_three⟩
 
 /-- **Lemma `lem:compression`:** For every `n : ℕ`, `D_{K_3}(n) = max_G I(G)`. -/
 theorem paper_compression (n : ℕ) :
@@ -106,10 +120,14 @@ theorem paper_cor_lemma1 :
   · rw [M_K3_seven, M_Codd_seven, D_K3_eq, D_Codd_eq]; decide
   · rw [M_K3_eight, M_Codd_eight, D_K3_eq, D_Codd_eq]; decide
 
-/-- **Proposition `prop:weights` (with explicit order-7 symmetry):** The order-7-symmetric optimal
-linear triangle code `code8_c7` on 8 vertices contains `K_8`, consists exclusively of even-weight
-graphs, and has exact weight distribution `(1, 0, 7, 14, 105, 336, 847, 1476, 847, 336, 105, 14,
-7, 0, 1)` on even weights `0, 2, ..., 28`. -/
+/-- **Proposition `prop:weights` (with explicit order-7 symmetry):** Existential statement: there
+exists an order-7 permutation `π` of `Fin 8` and a `π`-invariant optimal linear triangle code `V`
+on 8 vertices containing `K_8`, consisting exclusively of even-weight graphs, and having exact
+weight distribution `(1, 0, 7, 14, 105, 336, 847, 1476, 847, 336, 105, 14, 7, 0, 1)` on even
+weights `0, 2, ..., 28`. The proof instantiates the witness with `perm8_c7` and `code8_c7`; for
+properties proved directly for the named code `code8_c7`, see `code8_c7_optimal`,
+`code8_c7_invariant`, `completeGraph_mem_code8_c7`, `code8_c7_all_even_weights`, and
+`weightCount_code8_c7`. -/
 theorem paper_weights_sym :
     ∃ (π : Equiv.Perm (Fin 8)) (V : Submodule (ZMod 2) (Graph 8)),
       orderOf π = 7 ∧ IsOptimalLinearTriangleCode V ∧ IsPermInvariant π V ∧

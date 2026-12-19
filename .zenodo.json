@@ -6,7 +6,7 @@
     }
   ],
   "title": "Triangle Codes of Graphs: Exact Values on Seven and Eight Vertices, and the Dual Problem on n Vertices",
-  "description": "Lean 4 + Mathlib formalization (alon-korner-triangle-free-code-capacity; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization of exact triangle-code and odd-cycle-code capacities of graphs, as defined by Alon, Gujgiczer, Körner, Milojević and Simonyi (SIAM J. Discrete Math. 37 (2023)): proves M_{K_3}(7) = M_{C_odd}(7) = 512 and M_{K_3}(8) = M_{C_odd}(8) = 4096 via explicit GF(2)-linear triangle codes, the dual values D_{K_3}(n) = D_{C_odd}(n) = 2^{floor(n^2/4)} for every n >= 0, the uniqueness of balanced complete bipartite subgraph spaces among the largest linear triangle-free families for n != 3, symmetry no-go theorems for bound-attaining linear triangle codes (achieving the bipartite upper bound dim = C(n,2) - floor(n^2/4): no transposition for n >= 5, no 3-cycle for n >= 6, no double transposition for odd n >= 7), two non-isomorphic order-7-symmetric bound-attaining (dimension-12) linear triangle codes on 8 vertices, and the complete classification of cycle types on 7 vertices that leave some bound-attaining (dimension-9) linear triangle code invariant. Coverage by this package's Palomar comparison: 18 compared theorems cover all 17 of the companion paper's 17 numbered claims, including all 5 of 5 main theorems. Zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library (Challenge.lean holds 18 intentional sorry placeholders). Whether M_{K_3}(n) = 2^{C(n,2) - floor(n^2/4)} for n >= 9 remains open. Companion paper and verification archive: https://mathdiscoveries.org/results/alon-korner-triangle-free-code-capacity. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -15,7 +15,11 @@
     "Lean 4",
     "formalized mathematics",
     "theorem proving",
-    "combinatorics"
+    "combinatorics",
+    "math.CO",
+    "MSC 2020: 05D05",
+    "MSC 2020: 05C35",
+    "MSC 2020: 94B05"
   ],
   "related_identifiers": [
     {
@@ -24,15 +28,25 @@
       "resource_type": "other"
     },
     {
-      "identifier": "10.1007/s11537-026-2536-1",
+      "identifier": "https://arxiv.org/abs/2202.06810",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s11537-026-2536-1",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "10.1016/j.ejc.2004.12.004",
+      "identifier": "https://doi.org/10.1016/j.ejc.2004.12.004",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/PL00009326",
       "relation": "references",
       "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Unrefereed. Generated and checked by AI systems."
 }

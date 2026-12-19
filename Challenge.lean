@@ -13,10 +13,12 @@ public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Sym.Sym2
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 
 /-!
@@ -28,17 +30,14 @@ odd-cycle-free difference families (`D_K3`, `D_Codd`), linear triangle-free fami
 (`IsLinearTriangleFreeFamily`, `evenWeightSubspace`), triangle-independent subgraph counts
 (`triIndepCount`), complete multipartite graphs (`IsCompleteMultipartite`, `parts`, `delVert`),
 and vertex-permutation symmetries (`IsPermInvariant`, `IsGroupInvariant`, `orbitCount`,
-`weightCount`), together with all 17 compared theorems (all 5 main theorems, all 11 Lean-proved
-supporting lemmas/propositions, and the exact `n = 3` linear dual classification) of the
-companion Draft 2 paper.
+`weightCount`), together with all 18 compared theorems (all 5 main theorems, all 12 Lean-proved
+supporting lemmas/propositions including `paper_seven_types`, and the exact `n = 3` linear dual
+classification) of the companion paper.
 
 Scope, stated plainly:
-* All 17 compared statements are unconditional (zero external hypotheses).
-* One supporting proposition of the companion paper (Proposition `prop:seventypes`, excluding a
-  7-cycle symmetry at `n = 7` over 10,660 submodules) stays outside Lean as a deterministic
-  Python replay (`recompute.py`) in the companion verification archive.
+* All 18 compared statements are unconditional (zero external hypotheses).
 * Whether `M_{K_3}(n) = 2 ^ (C(n, 2) - floor(n^2/4))` holds for `n >= 9` remains open.
-* This file contains the 17 expected Palomar challenge statement `sorry` placeholders; the
+* This file contains the 18 expected Palomar challenge statement `sorry` placeholders; the
   proof-bearing files (`Solution.lean` and `TriangleFreeCodeCap/*.lean`) contain zero `sorry`
   and zero `native_decide`.
 -/
@@ -289,9 +288,9 @@ def delVert {m : ℕ} (G : Graph (m + 1)) (v : Fin (m + 1)) : Graph m :=
   graphOfRel (fun i j => adj G (v.succAbove i) (v.succAbove j))
     (fun _ _ h => adj_symm_local h)
 
-/-! ## Compared Theorems (All 17 Paper-Level Statements) -/
+/-! ## Compared Theorems (All 18 Paper-Level Statements) -/
 
-/-- Companion paper Theorem 1 (`thm:values`): `M_{K_3}(7) = M_{C_odd}(7) = 512`,
+/-- Draft 3 Theorem `thm:values`: `M_{K_3}(7) = M_{C_odd}(7) = 512`,
 `M_{K_3}(8) = M_{C_odd}(8) = 4096`, attained by linear triangle codes of dimensions 9 and 12. -/
 theorem paper_values :
     (M_K3 7 = 512 ∧ M_Codd 7 = 512) ∧ (M_K3 8 = 4096 ∧ M_Codd 8 = 4096) ∧
@@ -301,13 +300,13 @@ theorem paper_values :
       IsLinearTriangleCode V ∧ Module.finrank (ZMod 2) V = 12) := by
   sorry
 
-/-- Companion paper Theorem 2 (`thm:dual`): `D_{K_3}(n) = D_{C_odd}(n) = 2 ^ ⌊n^2 / 4⌋`
+/-- Draft 3 Theorem `thm:dual`: `D_{K_3}(n) = D_{C_odd}(n) = 2 ^ ⌊n^2 / 4⌋`
 for every `n : ℕ`. -/
 theorem paper_dual (n : ℕ) :
     D_K3 n = 2 ^ (n ^ 2 / 4) ∧ D_Codd n = 2 ^ (n ^ 2 / 4) := by
   sorry
 
-/-- Companion paper Theorem 3 (`thm:lindual`): every linear triangle-free graph family `S`
+/-- Draft 3 Theorem `thm:lindual`: every linear triangle-free graph family `S`
 on `Fin n` satisfies `dim S ≤ ⌊n^2 / 4⌋`, and for `n ≠ 3` equality holds iff `S` is the family
 of all subgraphs of a balanced complete bipartite graph. -/
 theorem paper_lindual (n : ℕ) (S : Submodule (ZMod 2) (Graph n))
@@ -317,21 +316,27 @@ theorem paper_lindual (n : ℕ) (S : Submodule (ZMod 2) (Graph n))
       ∃ P : Fin n → Bool, IsBalancedPart P ∧ S = supportSubspace (crossEdges P))) := by
   sorry
 
-/-- Exact `n = 3` linear dual classification (companion paper Remark 1 & Section 3.3): the four
+/-- Exact `n = 3` linear dual classification (Draft 3, Section `ssec:lindual`, the paragraph after the proof of `thm:lindual`): the four
 2-dimensional linear triangle-free families on 3 vertices are the three balanced bipartite
-subgraph spaces and the distinct subspace `evenWeightSubspace 3`. -/
+subgraph spaces (subgraphs of the paths with two edges, each triangle-free of dimension 2) and
+the distinct subspace `evenWeightSubspace 3`, and there are exactly four of them. -/
 theorem paper_lindual_n3 :
     (∀ S : Submodule (ZMod 2) (Graph 3), IsLinearTriangleFreeFamily S →
       (Module.finrank (ZMod 2) S = 2 ↔
         (∃ P : Fin 3 → Bool, IsBalancedPart P ∧ S = supportSubspace (crossEdges P)) ∨
         S = evenWeightSubspace 3)) ∧
+    (∀ P : Fin 3 → Bool, IsBalancedPart P →
+      IsLinearTriangleFreeFamily (supportSubspace (crossEdges P)) ∧
+      Module.finrank (ZMod 2) (supportSubspace (crossEdges P)) = 2) ∧
     IsLinearTriangleFreeFamily (evenWeightSubspace 3) ∧
     Module.finrank (ZMod 2) (evenWeightSubspace 3) = 2 ∧
     (∀ P : Fin 3 → Bool, IsBalancedPart P →
-      evenWeightSubspace 3 ≠ supportSubspace (crossEdges P)) := by
+      evenWeightSubspace 3 ≠ supportSubspace (crossEdges P)) ∧
+    {S : Submodule (ZMod 2) (Graph 3) |
+      IsLinearTriangleFreeFamily S ∧ Module.finrank (ZMod 2) S = 2}.ncard = 4 := by
   sorry
 
-/-- Companion paper Theorem 4 (`thm:symmetry`): no optimal linear triangle code is invariant
+/-- Draft 3 Theorem `thm:symmetry`: no optimal linear triangle code is invariant
 under a transposition (`n ≥ 5`), a 3-cycle (`n ≥ 6`), or a double transposition (odd `n ≥ 7`). -/
 theorem paper_symmetry {n : ℕ} {V : Submodule (ZMod 2) (Graph n)}
     (hopt : IsOptimalLinearTriangleCode V) :
@@ -343,7 +348,7 @@ theorem paper_symmetry {n : ℕ} {V : Submodule (ZMod 2) (Graph n)}
       ¬ IsPermInvariant (doubleTransposition a b c d) V) := by
   sorry
 
-/-- Companion paper Theorem 5 (`thm:twocodes`): two non-isomorphic optimal linear triangle codes
+/-- Draft 3 Theorem `thm:twocodes`: two non-isomorphic optimal linear triangle codes
 on 8 vertices sharing an order-7 symmetry and containing `K_8`, separated by weight-4 count. -/
 theorem paper_two_codes :
     ∃ (π : Equiv.Perm (Fin 8)) (V W : Submodule (ZMod 2) (Graph 8)),
@@ -355,7 +360,7 @@ theorem paper_two_codes :
       ∀ σ : Equiv.Perm (Fin 8), permSubmodule σ V ≠ W := by
   sorry
 
-/-- Companion paper Proposition 6 (`prop:upper`): general bipartite upper bound and equality
+/-- Draft 3 Proposition `prop:upper`: general bipartite upper bound and equality
 criterion from an optimal linear triangle code. -/
 theorem paper_upper (n : ℕ) :
     M_K3 n ≤ M_Codd n ∧ M_Codd n ≤ 2 ^ (n.choose 2 - n ^ 2 / 4) ∧
@@ -363,25 +368,25 @@ theorem paper_upper (n : ℕ) :
       M_K3 n = 2 ^ (n.choose 2 - n ^ 2 / 4) ∧ M_Codd n = 2 ^ (n.choose 2 - n ^ 2 / 4) := by
   sorry
 
-/-- Companion paper Proposition 7 (`prop:small`): exact values at `n = 3, 4, 5, 6`. -/
+/-- Draft 3 Proposition `prop:small`: exact values at `n = 3, 4, 5, 6`. -/
 theorem paper_small :
     (M_K3 3 = 2 ∧ M_Codd 3 = 2) ∧ (M_K3 4 = 4 ∧ M_Codd 4 = 4) ∧
     (M_K3 5 = 16 ∧ M_Codd 5 = 16) ∧ (M_K3 6 = 64 ∧ M_Codd 6 = 64) := by
   sorry
 
-/-- Companion paper Lemma 8 (`lem:compression`): `D_{K_3}(n) = max_G I(G)` for every `n : ℕ`. -/
+/-- Draft 3 Lemma `lem:compression`: `D_{K_3}(n) = max_G I(G)` for every `n : ℕ`. -/
 theorem paper_compression (n : ℕ) :
     D_K3 n = Finset.univ.sup (triIndepCount (n := n)) := by
   sorry
 
-/-- Companion paper Lemma 9 (`lem:zykov`): some complete multipartite graph on `Fin n` attains
+/-- Draft 3 Lemma `lem:zykov`: some complete multipartite graph on `Fin n` attains
 `max_G I(G)` for every `n : ℕ`. -/
 theorem paper_zykov (n : ℕ) :
     ∃ G : Graph n, IsCompleteMultipartite G ∧
       ∀ H : Graph n, triIndepCount H ≤ triIndepCount G := by
   sorry
 
-/-- Companion paper Lemma 10 (`lem:deletion`): vertex deletion inequality for `I(G)` on any
+/-- Draft 3 Lemma `lem:deletion`: vertex deletion inequality for `I(G)` on any
 complete multipartite graph `G` on `m + 1` vertices and any vertex `v`. -/
 theorem paper_deletion {m : ℕ} {G : Graph (m + 1)} (hcm : IsCompleteMultipartite G)
     (v : Fin (m + 1)) :
@@ -389,7 +394,7 @@ theorem paper_deletion {m : ℕ} {G : Graph (m + 1)} (hcm : IsCompleteMultiparti
       (1 + ∑ Q ∈ (parts G).erase (partOf G v), (2 ^ Q.card - 1)) * triIndepCount (delVert G v) := by
   sorry
 
-/-- Companion paper Corollary 11 (`cor:lemma1`): Alon et al. Lemma 1 equivalence for all `n` and
+/-- Draft 3 Corollary `cor:lemma1`: Alon et al. Lemma 1 equivalence for all `n` and
 exact equality for `3 ≤ n ≤ 8`. -/
 theorem paper_cor_lemma1 :
     (∀ n : ℕ,
@@ -401,7 +406,7 @@ theorem paper_cor_lemma1 :
       M_K3 n * D_K3 n = 2 ^ n.choose 2 ∧ M_Codd n * D_Codd n = 2 ^ n.choose 2) := by
   sorry
 
-/-- Companion paper Lemma 12 (`lem:complement`): direct-sum complement and inside-edge
+/-- Draft 3 Lemma `lem:complement`: direct-sum complement and inside-edge
 surjectivity for an optimal linear triangle code. -/
 theorem paper_complement {n : ℕ} {V : Submodule (ZMod 2) (Graph n)}
     (hopt : IsOptimalLinearTriangleCode V) {P : Fin n → Bool} (hbal : IsBalancedPart P) :
@@ -410,7 +415,7 @@ theorem paper_complement {n : ℕ} {V : Submodule (ZMod 2) (Graph n)}
       ∃ G ∈ V, ∀ e : { e : UEdge n // e ∈ insideEdges P }, G e.1 = f e := by
   sorry
 
-/-- Companion paper Lemma 13 (`lem:orbit`): fixed-space dimension identity and triangle-free
+/-- Draft 3 Lemma `lem:orbit`: fixed-space dimension identity and triangle-free
 orbit bound for an `H`-invariant optimal linear triangle code. -/
 theorem paper_orbit {n : ℕ} {H : Subgroup (Equiv.Perm (Fin n))}
     {V : Submodule (ZMod 2) (Graph n)} (hopt : IsOptimalLinearTriangleCode V)
@@ -423,7 +428,7 @@ theorem paper_orbit {n : ℕ} {H : Subgroup (Equiv.Perm (Fin n))}
       orbitCount H S ≤ orbitCount H (crossEdges P) := by
   sorry
 
-/-- Companion paper Proposition 14 (`prop:forbidden`): no optimal linear triangle code on 7
+/-- Draft 3 Proposition `prop:forbidden`: no optimal linear triangle code on 7
 vertices is invariant under a permutation having a forbidden power. -/
 theorem no_perm_with_forbidden_pow_n7
     {π : Equiv.Perm (Fin 7)} (V : Submodule (ZMod 2) (Graph 7))
@@ -437,7 +442,7 @@ theorem no_perm_with_forbidden_pow_n7
     ¬ IsPermInvariant π V := by
   sorry
 
-/-- Companion paper Proposition 15 (`prop:sevensym`): optimal linear triangle codes on 7
+/-- Draft 3 Proposition `prop:sevensym`: optimal linear triangle codes on 7
 vertices invariant under permutations of orders 3, 5, and 6. -/
 theorem paper_symmetric_seven :
     (∃ (π : Equiv.Perm (Fin 7)) (V : Submodule (ZMod 2) (Graph 7)),
@@ -448,9 +453,9 @@ theorem paper_symmetric_seven :
       orderOf π = 6 ∧ IsOptimalLinearTriangleCode V ∧ IsPermInvariant π V) := by
   sorry
 
-/-- Companion paper Proposition 17 (`prop:weights`): exact even weight distribution of the
-order-7-symmetric optimal linear triangle code on 8 vertices (containing `K_8` and invariant
-under an explicit order-7 permutation `π`). -/
+/-- Draft 3 Proposition `prop:weights` (existence form): some optimal linear triangle code
+on 8 vertices that contains `K_8` and is invariant under some order-7 permutation `π` has
+this exact even weight distribution. The compared theorem asserts existence only. -/
 theorem paper_weights :
     ∃ (π : Equiv.Perm (Fin 8)) (V : Submodule (ZMod 2) (Graph 8)),
       orderOf π = 7 ∧ IsOptimalLinearTriangleCode V ∧ IsPermInvariant π V ∧
@@ -460,6 +465,17 @@ theorem paper_weights :
       weightCount V 12 = 847 ∧ weightCount V 14 = 1476 ∧ weightCount V 16 = 847 ∧
       weightCount V 18 = 336 ∧ weightCount V 20 = 105 ∧ weightCount V 22 = 14 ∧
       weightCount V 24 = 7 ∧ weightCount V 26 = 0 ∧ weightCount V 28 = 1 := by
+  sorry
+
+/-- Proposition `prop:seventypes`: a permutation `π` of `Fin 7` leaves some optimal linear
+triangle code on 7 vertices invariant if and only if its cycle type is `1^7`, `2^3 1`, `3^2 1`,
+`5 1^2`, or `6 1` (in Mathlib's `Equiv.Perm.cycleType`, recording cycle lengths `≥ 2`:
+`0`, `{2, 2, 2}`, `{3, 3}`, `{5}`, or `{6}`). -/
+theorem paper_seven_types (π : Equiv.Perm (Fin 7)) :
+    (∃ V : Submodule (ZMod 2) (Graph 7),
+      IsOptimalLinearTriangleCode V ∧ IsPermInvariant π V) ↔
+    (π.cycleType = 0 ∨ π.cycleType = {2, 2, 2} ∨ π.cycleType = {3, 3} ∨
+      π.cycleType = {5} ∨ π.cycleType = {6}) := by
   sorry
 
 end TriangleFreeCodeCapChallenge
