@@ -56,7 +56,13 @@ instance instDecidableAdj {n : ℕ} (G : Graph n) (u v : Fin n) : Decidable (adj
   inferInstanceAs (Decidable (edgeVal G u v = 1))
 
 theorem adj_symm_local {n : ℕ} {G : Graph n} {u v : Fin n} (h : adj G u v) : adj G v u :=
-  TriangleFreeCodeCap.adj_symm (G := G) (u := u) (v := v) h
+  if huv : u = v then huv ▸ h
+  else
+    have h1 : edgeVal G u v = G (mkEdge huv) := dite_eq_right_of_eq_false (eq_false huv)
+    have h2 : edgeVal G v u = G (mkEdge (Ne.symm huv)) :=
+      dite_eq_right_of_eq_false (eq_false (Ne.symm huv))
+    have hswap : mkEdge (Ne.symm huv) = mkEdge huv := Subtype.ext (Sym2.eq_swap (a := v) (b := u))
+    Eq.trans h2 (Eq.trans (congrArg G hswap) (Eq.trans h1.symm h))
 
 /-- Complete graph `K_n`. -/
 def completeGraph (n : ℕ) : Graph n := fun _ => 1
