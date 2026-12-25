@@ -1,0 +1,71 @@
+data/Witnesses.lean sha256 ac54df98b47cde3f390dddadc82d7c1b1bf08bdc7e7614171c294dd5fc2d06d6
+data/axioms.out sha256 3c20c31a4ccebfa18b3f2363db37288044420f9d61a235f53206c2204cc8bae8
+[1] Codes of the Lean file: independent, dimension C(n,2) - floor(n^2/4), every nonzero member contains a triangle
+    basis3      n=3 dim  1 =  3 -  2  members    2  triangles  1
+    basis4      n=4 dim  2 =  6 -  4  members    4  triangles  4
+    basis5      n=5 dim  4 = 10 -  6  members   16  triangles 10
+    basis6      n=6 dim  6 = 15 -  9  members   64  triangles 20
+    basis7_main n=7 dim  9 = 21 - 12  members  512  triangles 35
+    basis7_z3   n=7 dim  9 = 21 - 12  members  512  triangles 35
+    basis7_c5   n=7 dim  9 = 21 - 12  members  512  triangles 35
+    basis7_c6   n=7 dim  9 = 21 - 12  members  512  triangles 35
+    basis8_c7   n=8 dim 12 = 28 - 16  members 4096  triangles 56
+    basis8_t8   n=8 dim 12 = 28 - 16  members 4096  triangles 56
+    n=3: 2^(3-2) = 2; dual 2^2 = 4; product 2^3
+    n=4: 2^(6-4) = 4; dual 2^4 = 16; product 2^6
+    n=5: 2^(10-6) = 16; dual 2^6 = 64; product 2^10
+    n=6: 2^(15-9) = 64; dual 2^9 = 512; product 2^15
+    n=7: 2^(21-12) = 512; dual 2^12 = 4096; product 2^21
+    n=8: 2^(28-16) = 4096; dual 2^16 = 65536; product 2^28
+[2] Invariance and weights
+    basis7_z3   invariant under (0 1 2)(4 5 6), order 3
+    basis7_c5   invariant under (0 1 2 3 4), order 5
+    basis7_c6   invariant under (0 1 2 3 4 5), order 6
+    basis8_c7   invariant under (0 1 2 3 4 5 6), order 7
+    basis8_t8   invariant under (0 1 2 3 4 5 6), order 7
+    weights basis7_main 0:1 3:1 4:2 5:2 6:7 7:29 8:47 9:79 10:103 11:79 12:64 13:52 14:25 15:11 16:6 17:3 18:1
+    weights basis8_c7   0:1 4:7 6:14 8:105 10:336 12:847 14:1476 16:847 18:336 20:105 22:14 24:7 28:1
+    weights basis8_t8   0:1 6:7 8:98 10:420 12:861 14:1322 16:861 18:420 20:98 22:7 28:1
+    the 7 weight-4 members of basis8_c7 are the triangles {i,i+1,i+5} with the edge {i+3,7}
+    the 7 triangles form a Fano plane: any two of the 7 lines meet in 1 point
+    K_8 is in both codes; weight-4 members: 7 and 0
+[3] The number I(G) of edge sets meeting each triangle at most once
+    n=0: all 1 labeled graphs, max I = 1 = 2^0, at 1 of them
+    n=1: all 1 labeled graphs, max I = 1 = 2^0, at 1 of them
+    n=2: all 2 labeled graphs, max I = 2 = 2^1, at 1 of them
+    n=3: all 8 labeled graphs, max I = 4 = 2^2, at 4 of them
+    n=4: all 64 labeled graphs, max I = 16 = 2^4, at 3 of them
+    n=5: all 1024 labeled graphs, max I = 64 = 2^6, at 10 of them
+    n=6: all 32768 labeled graphs, max I = 512 = 2^9, at 10 of them
+    n=7: the complete multipartite graphs up to isomorphism (one for each of the 15 partitions of n), max I = 4096 = 2^12, at parts (4,3)
+    n=8: the complete multipartite graphs up to isomorphism (one for each of the 22 partitions of n), max I = 65536 = 2^16, at parts (4,4)
+    I(K_5) = 1 + 10 + 15 = 26 <= 2^6 = 64
+    I(K_{1,1,1}) = 2(2^1+1)^1 - 2^1 = 4 <= 2^2 = 4
+    I(K_{1,2,2}) = 2(2^2+1)^2 - 2^4 = 34 <= 2^6 = 64
+    I(K_{1,3,3}) = 2(2^3+1)^3 - 2^9 = 946 <= 2^12 = 4096
+    I(K_{1,4,4}) = 2(2^4+1)^4 - 2^16 = 101506 <= 2^20 = 1048576
+    deletion bound 1 + sum_{j>=2}(2^{a_j}-1) <= 2^floor(n/2): all 28358 partitions of 1 <= n <= 30 into at least 3 parts other than (1,1,1,1,1) and (k,k,1)
+    g(a+1)/g(a) >= (a+4)/(a+3) for 1 <= a <= 59, g(a) = (2^a-1)/a
+    2(2^k+1)^k - 2^(k^2) <= 2^(k^2+k) for 1 <= k <= 60
+[4] Linear spaces of triangle-free graphs of the largest dimension
+    n=3: largest dimension 2; spaces of that dimension 4; subgraph spaces of balanced complete bipartite graphs 3
+    n=4: largest dimension 4; spaces of that dimension 3; subgraph spaces of balanced complete bipartite graphs 3
+    n=5: largest dimension 6; spaces of that dimension 10; subgraph spaces of balanced complete bipartite graphs 10
+[5] Orbit counts of the symmetry obstructions
+    3-cycle, 6 <= n <= 20: (s-2)(n-s) orbits on the cross edges when a side of size s holds the cycle
+    double transposition, n = 2k+1, 3 <= k <= 10: k^2-k orbits (same side), k^2-k+1 orbits (split)
+[6] Cycle types at n = 7
+    15 cycle types; with no power a transposition, a 3-cycle or a double transposition: (7,) (6,1) (5,1,1) (3,3,1) (2,2,2,1) (1,1,1,1,1,1,1)
+    reflection: 5329 plane-line pairs; 49 planes and 7 lines hold a nonzero triangle-free graph; 24 x 66 = 1584 pairs remain, each checked
+    7-cycle: 10660 submodules of dimension 9 with no nonzero fixed vector, 0 of them triangle codes
+    excluded with their first part: 4089; tested graph by graph: 6571
+[Lean] Declarations in the axiom receipt and the claim ledger
+    351 declarations, each on a subset of propext, Classical.choice, Quot.sound
+    claims: 5 of 5 main results in Lean; 17 of 17 claims in Lean; 0 certificate only ()
+[Box 1, Table 1] The Section 1 Python box and the printed bases
+    Python box basis equals the Lean basis basis7_main (9 graphs)
+    Python box prints: 512 True
+    Table 1 column basis7_main: 9 basis graphs printed from Witnesses.lean
+    Table 1 column basis8_c7: 12 basis graphs printed from Witnesses.lean
+    Table 1 column basis8_t8: 12 basis graphs printed from Witnesses.lean
+RECOMPUTE: PASS

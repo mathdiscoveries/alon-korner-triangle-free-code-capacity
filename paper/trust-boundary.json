@@ -1,0 +1,2415 @@
+{
+  "schema_version": 2,
+  "paper_title": "Triangle Codes of Graphs: Exact Values on Seven and Eight Vertices, and the Dual Problem on n Vertices",
+  "human_referee_status": "unrefereed",
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "TriangleFreeCodeCap",
+    "root_module": "TriangleFreeCodeCap",
+    "verify_file": "TriangleFreeCodeCap/Verify.lean",
+    "axioms_out": "TriangleFreeCodeCap/axioms.out",
+    "receipt_json": "TriangleFreeCodeCap/receipt.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": true,
+    "closure_hashes": {
+      "TriangleFreeCodeCap.lean": "cbc89ec31858c44958d5e559c80f393e068b3c70da76aa50932497cd5b79a245",
+      "TriangleFreeCodeCap/Basic.lean": "264ffddf34270a0089d37ccba66aab74d09f0d33a370d234781f73a0b1aba602",
+      "TriangleFreeCodeCap/DualCapacity.lean": "b4724864020256edf52dcd61bb5570325e1fed5c59c96a9e14f53ba3c4542ddf",
+      "TriangleFreeCodeCap/LinearDual.lean": "38c326e095d3e98016572ee6272ed11454ecc362c4da50793ff770fb92e9ffb4",
+      "TriangleFreeCodeCap/PaperDraft1.lean": "f17dc54e418aec4557e4219dc1167dec70f403605dfd2d89ffedb04f9d125aa7",
+      "TriangleFreeCodeCap/PaperMaxLean.lean": "85354ea9035fc2a3befb7a8c6db3d2b717108590fa73cc1d3fac2bb423d054be",
+      "TriangleFreeCodeCap/SevenTypes.lean": "681552d681af623bbf4244abe95f67a929f28f43fcd4f76e0d763be413555e3d",
+      "TriangleFreeCodeCap/SymmetryNoGo.lean": "83e3cda692668d0ea8128918b4be2560447d4e8ba2f8eb865db9f25feddc1ae8",
+      "TriangleFreeCodeCap/Witnesses.lean": "ac54df98b47cde3f390dddadc82d7c1b1bf08bdc7e7614171c294dd5fc2d06d6"
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "f757f0dc051e257b819055b2f6b7e4a97702eebb4445eb7b175f379ef1fa678e",
+      "lakefile_stanzas": "f4aca6d28cccb030d23db63265184cc2b160c48a6a9d4f6f31129e16acf1e755"
+    },
+    "closure_code_signatures": {
+      "TriangleFreeCodeCap.lean": {
+        "code_sha256": "99deaaa1750828a2295b1b5703a4677c8a205797ee9146656e42637724adc502",
+        "code_lines": 9,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "TriangleFreeCodeCap/Basic.lean": {
+        "code_sha256": "cbe74a28f4f2ea5f41abda095a1703c9bacb6e51553aeaa99d0e2d22d6139e0c",
+        "code_lines": 704,
+        "doc_slots": [
+          [
+            17,
+            false,
+            "mod_doc"
+          ],
+          [
+            20,
+            false,
+            "mod_doc"
+          ],
+          [
+            20,
+            false,
+            "decl_doc"
+          ],
+          [
+            21,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "decl_doc"
+          ],
+          [
+            30,
+            false,
+            "decl_doc"
+          ],
+          [
+            103,
+            false,
+            "decl_doc"
+          ],
+          [
+            104,
+            false,
+            "decl_doc"
+          ],
+          [
+            106,
+            false,
+            "decl_doc"
+          ],
+          [
+            167,
+            false,
+            "decl_doc"
+          ],
+          [
+            171,
+            false,
+            "decl_doc"
+          ],
+          [
+            175,
+            false,
+            "decl_doc"
+          ],
+          [
+            205,
+            false,
+            "decl_doc"
+          ],
+          [
+            206,
+            false,
+            "decl_doc"
+          ],
+          [
+            210,
+            false,
+            "mod_doc"
+          ],
+          [
+            210,
+            false,
+            "decl_doc"
+          ],
+          [
+            242,
+            false,
+            "decl_doc"
+          ],
+          [
+            256,
+            false,
+            "decl_doc"
+          ],
+          [
+            298,
+            false,
+            "mod_doc"
+          ],
+          [
+            298,
+            false,
+            "decl_doc"
+          ],
+          [
+            302,
+            false,
+            "decl_doc"
+          ],
+          [
+            304,
+            false,
+            "decl_doc"
+          ],
+          [
+            306,
+            false,
+            "decl_doc"
+          ],
+          [
+            313,
+            false,
+            "decl_doc"
+          ],
+          [
+            412,
+            false,
+            "decl_doc"
+          ],
+          [
+            415,
+            false,
+            "decl_doc"
+          ],
+          [
+            506,
+            false,
+            "mod_doc"
+          ],
+          [
+            506,
+            false,
+            "decl_doc"
+          ],
+          [
+            508,
+            false,
+            "decl_doc"
+          ],
+          [
+            513,
+            false,
+            "decl_doc"
+          ],
+          [
+            515,
+            false,
+            "decl_doc"
+          ],
+          [
+            517,
+            false,
+            "decl_doc"
+          ],
+          [
+            542,
+            false,
+            "decl_doc"
+          ],
+          [
+            576,
+            false,
+            "decl_doc"
+          ],
+          [
+            582,
+            false,
+            "decl_doc"
+          ],
+          [
+            587,
+            false,
+            "decl_doc"
+          ],
+          [
+            591,
+            false,
+            "decl_doc"
+          ],
+          [
+            598,
+            false,
+            "decl_doc"
+          ],
+          [
+            601,
+            false,
+            "decl_doc"
+          ],
+          [
+            648,
+            false,
+            "decl_doc"
+          ],
+          [
+            661,
+            false,
+            "mod_doc"
+          ],
+          [
+            668,
+            false,
+            "decl_doc"
+          ],
+          [
+            682,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "TriangleFreeCodeCap/DualCapacity.lean": {
+        "code_sha256": "23f7f3b17e868142272a1a6d74b976087e632974fd72c78037845170ee21808d",
+        "code_lines": 2161,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            43,
+            false,
+            "decl_doc"
+          ],
+          [
+            46,
+            false,
+            "decl_doc"
+          ],
+          [
+            83,
+            false,
+            "decl_doc"
+          ],
+          [
+            96,
+            false,
+            "decl_doc"
+          ],
+          [
+            128,
+            false,
+            "decl_doc"
+          ],
+          [
+            164,
+            false,
+            "mod_doc"
+          ],
+          [
+            164,
+            false,
+            "decl_doc"
+          ],
+          [
+            173,
+            false,
+            "decl_doc"
+          ],
+          [
+            176,
+            false,
+            "decl_doc"
+          ],
+          [
+            179,
+            false,
+            "decl_doc"
+          ],
+          [
+            219,
+            false,
+            "decl_doc"
+          ],
+          [
+            269,
+            false,
+            "decl_doc"
+          ],
+          [
+            271,
+            false,
+            "decl_doc"
+          ],
+          [
+            320,
+            false,
+            "decl_doc"
+          ],
+          [
+            377,
+            false,
+            "decl_doc"
+          ],
+          [
+            463,
+            false,
+            "decl_doc"
+          ],
+          [
+            473,
+            false,
+            "mod_doc"
+          ],
+          [
+            473,
+            false,
+            "decl_doc"
+          ],
+          [
+            488,
+            false,
+            "decl_doc"
+          ],
+          [
+            497,
+            false,
+            "decl_doc"
+          ],
+          [
+            556,
+            false,
+            "decl_doc"
+          ],
+          [
+            558,
+            false,
+            "decl_doc"
+          ],
+          [
+            561,
+            false,
+            "decl_doc"
+          ],
+          [
+            941,
+            false,
+            "decl_doc"
+          ],
+          [
+            985,
+            false,
+            "decl_doc"
+          ],
+          [
+            996,
+            false,
+            "decl_doc"
+          ],
+          [
+            998,
+            false,
+            "decl_doc"
+          ],
+          [
+            1000,
+            false,
+            "decl_doc"
+          ],
+          [
+            1002,
+            false,
+            "decl_doc"
+          ],
+          [
+            1062,
+            false,
+            "decl_doc"
+          ],
+          [
+            1173,
+            false,
+            "mod_doc"
+          ],
+          [
+            1211,
+            false,
+            "decl_doc"
+          ],
+          [
+            1234,
+            false,
+            "decl_doc"
+          ],
+          [
+            1314,
+            false,
+            "mod_doc"
+          ],
+          [
+            1353,
+            false,
+            "decl_doc"
+          ],
+          [
+            1392,
+            false,
+            "decl_doc"
+          ],
+          [
+            1418,
+            false,
+            "decl_doc"
+          ],
+          [
+            1441,
+            false,
+            "decl_doc"
+          ],
+          [
+            1455,
+            false,
+            "decl_doc"
+          ],
+          [
+            1488,
+            false,
+            "decl_doc"
+          ],
+          [
+            1518,
+            false,
+            "decl_doc"
+          ],
+          [
+            1543,
+            false,
+            "decl_doc"
+          ],
+          [
+            1581,
+            false,
+            "decl_doc"
+          ],
+          [
+            1721,
+            false,
+            "decl_doc"
+          ],
+          [
+            1783,
+            false,
+            "mod_doc"
+          ],
+          [
+            1791,
+            false,
+            "decl_doc"
+          ],
+          [
+            2134,
+            false,
+            "decl_doc"
+          ],
+          [
+            2140,
+            false,
+            "decl_doc"
+          ],
+          [
+            2144,
+            false,
+            "decl_doc"
+          ],
+          [
+            2152,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "TriangleFreeCodeCap/LinearDual.lean": {
+        "code_sha256": "5bc714d894a3640f4c607acd01690f74d2844a6fef0b7eae0c2bf0c437cdfe92",
+        "code_lines": 962,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ],
+          [
+            33,
+            false,
+            "decl_doc"
+          ],
+          [
+            38,
+            false,
+            "mod_doc"
+          ],
+          [
+            79,
+            false,
+            "decl_doc"
+          ],
+          [
+            251,
+            false,
+            "decl_doc"
+          ],
+          [
+            277,
+            false,
+            "decl_doc"
+          ],
+          [
+            290,
+            false,
+            "decl_doc"
+          ],
+          [
+            321,
+            false,
+            "mod_doc"
+          ],
+          [
+            321,
+            false,
+            "decl_doc"
+          ],
+          [
+            323,
+            false,
+            "decl_doc"
+          ],
+          [
+            415,
+            false,
+            "decl_doc"
+          ],
+          [
+            427,
+            false,
+            "decl_doc"
+          ],
+          [
+            457,
+            false,
+            "decl_doc"
+          ],
+          [
+            462,
+            false,
+            "decl_doc"
+          ],
+          [
+            540,
+            false,
+            "mod_doc"
+          ],
+          [
+            540,
+            false,
+            "decl_doc"
+          ],
+          [
+            547,
+            false,
+            "decl_doc"
+          ],
+          [
+            680,
+            false,
+            "decl_doc"
+          ],
+          [
+            684,
+            false,
+            "decl_doc"
+          ],
+          [
+            772,
+            false,
+            "decl_doc"
+          ],
+          [
+            845,
+            false,
+            "mod_doc"
+          ],
+          [
+            845,
+            false,
+            "decl_doc"
+          ],
+          [
+            862,
+            false,
+            "decl_doc"
+          ],
+          [
+            865,
+            false,
+            "decl_doc"
+          ],
+          [
+            869,
+            false,
+            "decl_doc"
+          ],
+          [
+            873,
+            false,
+            "decl_doc"
+          ],
+          [
+            884,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "TriangleFreeCodeCap/PaperDraft1.lean": {
+        "code_sha256": "a03c8ebb9e64087408c947d1b6bb68bc0e72224452faaa9804931cad83b48a68",
+        "code_lines": 98,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            34,
+            false,
+            "decl_doc"
+          ],
+          [
+            45,
+            false,
+            "decl_doc"
+          ],
+          [
+            57,
+            false,
+            "decl_doc"
+          ],
+          [
+            67,
+            false,
+            "decl_doc"
+          ],
+          [
+            81,
+            false,
+            "decl_doc"
+          ],
+          [
+            92,
+            false,
+            "decl_doc"
+          ],
+          [
+            94,
+            false,
+            "decl_doc"
+          ],
+          [
+            95,
+            false,
+            "decl_doc"
+          ],
+          [
+            96,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "TriangleFreeCodeCap/PaperMaxLean.lean": {
+        "code_sha256": "f58718151c5ce0a498aa473f6e1556b9d21c0eb39538962fa5be0020356e0328",
+        "code_lines": 88,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            23,
+            false,
+            "decl_doc"
+          ],
+          [
+            43,
+            false,
+            "decl_doc"
+          ],
+          [
+            46,
+            false,
+            "decl_doc"
+          ],
+          [
+            50,
+            false,
+            "decl_doc"
+          ],
+          [
+            55,
+            false,
+            "decl_doc"
+          ],
+          [
+            74,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "TriangleFreeCodeCap/SevenTypes.lean": {
+        "code_sha256": "90e5264eb3bb8499be155d1fa978f771da2146fb2cc4c4c4ddf90244ed8714f1",
+        "code_lines": 2598,
+        "doc_slots": [
+          [
+            11,
+            false,
+            "mod_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "mod_doc"
+          ],
+          [
+            22,
+            false,
+            "decl_doc"
+          ],
+          [
+            27,
+            false,
+            "decl_doc"
+          ],
+          [
+            562,
+            false,
+            "mod_doc"
+          ],
+          [
+            568,
+            false,
+            "decl_doc"
+          ],
+          [
+            658,
+            false,
+            "mod_doc"
+          ],
+          [
+            811,
+            false,
+            "mod_doc"
+          ],
+          [
+            997,
+            false,
+            "mod_doc"
+          ],
+          [
+            1175,
+            false,
+            "mod_doc"
+          ],
+          [
+            1341,
+            false,
+            "decl_doc"
+          ],
+          [
+            1367,
+            false,
+            "decl_doc"
+          ],
+          [
+            1398,
+            false,
+            "mod_doc"
+          ],
+          [
+            2031,
+            false,
+            "mod_doc"
+          ],
+          [
+            2187,
+            false,
+            "mod_doc"
+          ],
+          [
+            2429,
+            false,
+            "decl_doc"
+          ],
+          [
+            2444,
+            false,
+            "decl_doc"
+          ],
+          [
+            2449,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "TriangleFreeCodeCap/SymmetryNoGo.lean": {
+        "code_sha256": "bfa75b135caa784cb77b094b5364bb2d6183fd3408b5cebadcab7428aae68fed",
+        "code_lines": 1341,
+        "doc_slots": [
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            11,
+            false,
+            "mod_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            43,
+            false,
+            "decl_doc"
+          ],
+          [
+            48,
+            false,
+            "decl_doc"
+          ],
+          [
+            69,
+            false,
+            "decl_doc"
+          ],
+          [
+            115,
+            false,
+            "decl_doc"
+          ],
+          [
+            128,
+            false,
+            "decl_doc"
+          ],
+          [
+            146,
+            false,
+            "decl_doc"
+          ],
+          [
+            153,
+            false,
+            "decl_doc"
+          ],
+          [
+            155,
+            false,
+            "decl_doc"
+          ],
+          [
+            190,
+            false,
+            "mod_doc"
+          ],
+          [
+            190,
+            false,
+            "decl_doc"
+          ],
+          [
+            295,
+            false,
+            "mod_doc"
+          ],
+          [
+            295,
+            false,
+            "decl_doc"
+          ],
+          [
+            302,
+            false,
+            "decl_doc"
+          ],
+          [
+            317,
+            false,
+            "decl_doc"
+          ],
+          [
+            321,
+            false,
+            "decl_doc"
+          ],
+          [
+            324,
+            false,
+            "decl_doc"
+          ],
+          [
+            358,
+            false,
+            "decl_doc"
+          ],
+          [
+            436,
+            false,
+            "decl_doc"
+          ],
+          [
+            486,
+            false,
+            "decl_doc"
+          ],
+          [
+            500,
+            false,
+            "decl_doc"
+          ],
+          [
+            538,
+            false,
+            "decl_doc"
+          ],
+          [
+            570,
+            false,
+            "mod_doc"
+          ],
+          [
+            570,
+            false,
+            "decl_doc"
+          ],
+          [
+            615,
+            false,
+            "decl_doc"
+          ],
+          [
+            759,
+            false,
+            "decl_doc"
+          ],
+          [
+            835,
+            false,
+            "mod_doc"
+          ],
+          [
+            835,
+            false,
+            "decl_doc"
+          ],
+          [
+            888,
+            false,
+            "decl_doc"
+          ],
+          [
+            1018,
+            false,
+            "decl_doc"
+          ],
+          [
+            1190,
+            false,
+            "decl_doc"
+          ],
+          [
+            1301,
+            false,
+            "decl_doc"
+          ],
+          [
+            1307,
+            false,
+            "decl_doc"
+          ],
+          [
+            1313,
+            false,
+            "decl_doc"
+          ],
+          [
+            1318,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "TriangleFreeCodeCap/Witnesses.lean": {
+        "code_sha256": "5e5e9dbca47dac006e8ce5f41a86ee49307337a8bd5c26a83b957263e4a62cec",
+        "code_lines": 1376,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            39,
+            false,
+            "decl_doc"
+          ],
+          [
+            43,
+            false,
+            "decl_doc"
+          ],
+          [
+            51,
+            false,
+            "decl_doc"
+          ],
+          [
+            59,
+            false,
+            "decl_doc"
+          ],
+          [
+            69,
+            false,
+            "decl_doc"
+          ],
+          [
+            77,
+            false,
+            "decl_doc"
+          ],
+          [
+            107,
+            false,
+            "decl_doc"
+          ],
+          [
+            109,
+            false,
+            "decl_doc"
+          ],
+          [
+            139,
+            false,
+            "decl_doc"
+          ],
+          [
+            141,
+            false,
+            "decl_doc"
+          ],
+          [
+            143,
+            false,
+            "decl_doc"
+          ],
+          [
+            151,
+            false,
+            "decl_doc"
+          ],
+          [
+            159,
+            false,
+            "decl_doc"
+          ],
+          [
+            184,
+            false,
+            "decl_doc"
+          ],
+          [
+            340,
+            false,
+            "decl_doc"
+          ],
+          [
+            412,
+            false,
+            "decl_doc"
+          ],
+          [
+            493,
+            false,
+            "decl_doc"
+          ],
+          [
+            564,
+            false,
+            "mod_doc"
+          ],
+          [
+            564,
+            false,
+            "decl_doc"
+          ],
+          [
+            606,
+            false,
+            "decl_doc"
+          ],
+          [
+            708,
+            false,
+            "decl_doc"
+          ],
+          [
+            836,
+            false,
+            "decl_doc"
+          ],
+          [
+            849,
+            false,
+            "mod_doc"
+          ],
+          [
+            849,
+            false,
+            "decl_doc"
+          ],
+          [
+            851,
+            false,
+            "decl_doc"
+          ],
+          [
+            853,
+            false,
+            "decl_doc"
+          ],
+          [
+            925,
+            false,
+            "decl_doc"
+          ],
+          [
+            933,
+            false,
+            "decl_doc"
+          ],
+          [
+            957,
+            false,
+            "decl_doc"
+          ],
+          [
+            982,
+            false,
+            "decl_doc"
+          ],
+          [
+            1045,
+            false,
+            "decl_doc"
+          ],
+          [
+            1068,
+            false,
+            "mod_doc"
+          ],
+          [
+            1112,
+            false,
+            "mod_doc"
+          ],
+          [
+            1112,
+            false,
+            "decl_doc"
+          ],
+          [
+            1114,
+            false,
+            "decl_doc"
+          ],
+          [
+            1133,
+            false,
+            "decl_doc"
+          ],
+          [
+            1135,
+            false,
+            "decl_doc"
+          ],
+          [
+            1137,
+            false,
+            "decl_doc"
+          ],
+          [
+            1148,
+            false,
+            "decl_doc"
+          ],
+          [
+            1159,
+            false,
+            "decl_doc"
+          ],
+          [
+            1179,
+            false,
+            "decl_doc"
+          ],
+          [
+            1184,
+            false,
+            "decl_doc"
+          ],
+          [
+            1189,
+            false,
+            "decl_doc"
+          ],
+          [
+            1221,
+            false,
+            "mod_doc"
+          ],
+          [
+            1221,
+            false,
+            "decl_doc"
+          ],
+          [
+            1224,
+            false,
+            "decl_doc"
+          ],
+          [
+            1248,
+            false,
+            "decl_doc"
+          ],
+          [
+            1250,
+            false,
+            "decl_doc"
+          ],
+          [
+            1252,
+            false,
+            "decl_doc"
+          ],
+          [
+            1260,
+            false,
+            "decl_doc"
+          ],
+          [
+            1267,
+            false,
+            "decl_doc"
+          ],
+          [
+            1273,
+            false,
+            "decl_doc"
+          ],
+          [
+            1276,
+            false,
+            "decl_doc"
+          ],
+          [
+            1282,
+            false,
+            "decl_doc"
+          ],
+          [
+            1286,
+            false,
+            "decl_doc"
+          ],
+          [
+            1298,
+            false,
+            "decl_doc"
+          ],
+          [
+            1304,
+            false,
+            "decl_doc"
+          ],
+          [
+            1326,
+            false,
+            "decl_doc"
+          ],
+          [
+            1331,
+            false,
+            "decl_doc"
+          ],
+          [
+            1370,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      }
+    },
+    "snapshot_json": "trust-snapshot.json"
+  },
+  "core_definitions": [
+    {
+      "name": "TriangleFreeCodeCap.UEdge",
+      "role": "core",
+      "prose_ref": "Section 2, first paragraph",
+      "note": "Pairs of distinct vertices."
+    },
+    {
+      "name": "TriangleFreeCodeCap.Graph",
+      "role": "core",
+      "prose_ref": "Section 2, first paragraph",
+      "note": "Labeled graphs on Fin n as functions from pairs to ZMod 2."
+    },
+    {
+      "name": "TriangleFreeCodeCap.mkEdge",
+      "role": "core",
+      "prose_ref": "Section 2, first paragraph",
+      "note": "The pair of two distinct vertices."
+    },
+    {
+      "name": "TriangleFreeCodeCap.edgeVal",
+      "role": "core",
+      "prose_ref": "Section 2, first paragraph",
+      "note": "The value of a graph at two vertices, 0 if they are equal."
+    },
+    {
+      "name": "TriangleFreeCodeCap.adj",
+      "role": "core",
+      "prose_ref": "Section 2, first paragraph",
+      "note": "Adjacency."
+    },
+    {
+      "name": "TriangleFreeCodeCap.HasTriangle",
+      "role": "core",
+      "prose_ref": "Triangles and odd cycles (Section 2)",
+      "note": "A triangle a < b < c."
+    },
+    {
+      "name": "TriangleFreeCodeCap.HasOddCycle",
+      "role": "core",
+      "prose_ref": "Triangles and odd cycles (Section 2)",
+      "note": "A cycle of odd length 2k + 3 on distinct vertices."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsTriangleCode",
+      "role": "core",
+      "prose_ref": "Codes (Section 2)",
+      "note": "Differences of different members contain a triangle."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsOddCycleCode",
+      "role": "core",
+      "prose_ref": "Codes (Section 2)",
+      "note": "Differences of different members contain an odd cycle."
+    },
+    {
+      "name": "TriangleFreeCodeCap.M_K3",
+      "role": "core",
+      "prose_ref": "Codes (Section 2)",
+      "note": "The largest size of a triangle code."
+    },
+    {
+      "name": "TriangleFreeCodeCap.M_Codd",
+      "role": "core",
+      "prose_ref": "Codes (Section 2)",
+      "note": "The largest size of an odd-cycle code."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsLinearTriangleCode",
+      "role": "core",
+      "prose_ref": "Codes (Section 2)",
+      "note": "A subspace whose nonzero members contain a triangle."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsOptimalLinearTriangleCode",
+      "role": "core",
+      "prose_ref": "Codes (Section 2)",
+      "note": "A linear triangle code of dimension C(n,2) - floor(n^2/4)."
+    },
+    {
+      "name": "TriangleFreeCodeCap.isCrossEdge",
+      "role": "core",
+      "prose_ref": "Bipartitions (Section 2)",
+      "note": "Whether a pair has ends on different sides."
+    },
+    {
+      "name": "TriangleFreeCodeCap.crossEdges",
+      "role": "core",
+      "prose_ref": "Bipartitions (Section 2)",
+      "note": "The cross pairs E_P."
+    },
+    {
+      "name": "TriangleFreeCodeCap.insideEdges",
+      "role": "core",
+      "prose_ref": "Bipartitions (Section 2)",
+      "note": "The inside pairs."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsBalancedPart",
+      "role": "core",
+      "prose_ref": "Bipartitions (Section 2)",
+      "note": "One side has floor(n/2) vertices."
+    },
+    {
+      "name": "TriangleFreeCodeCap.supportSubspace",
+      "role": "core",
+      "prose_ref": "Bipartitions (Section 2)",
+      "note": "The space of graphs with all edges in a given set of pairs."
+    },
+    {
+      "name": "TriangleFreeCodeCap.permUEdge",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "The action of a permutation on pairs."
+    },
+    {
+      "name": "TriangleFreeCodeCap.permGraph",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "The action of a permutation on graphs."
+    },
+    {
+      "name": "TriangleFreeCodeCap.permGraphLin",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "The same action as a linear map."
+    },
+    {
+      "name": "TriangleFreeCodeCap.permSubmodule",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "The image of a code under a permutation."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsPermInvariant",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "Invariance under a permutation."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsGroupInvariant",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "Invariance under a group."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsEdgeSetInvariant",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "Invariance of a set of pairs."
+    },
+    {
+      "name": "TriangleFreeCodeCap.fixedGraphs",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "Fix(H)."
+    },
+    {
+      "name": "TriangleFreeCodeCap.edgeOrbit",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "The H-orbit of a pair."
+    },
+    {
+      "name": "TriangleFreeCodeCap.orbitSet",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "The H-orbits in a set of pairs."
+    },
+    {
+      "name": "TriangleFreeCodeCap.orbitCount",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "orb_H(S)."
+    },
+    {
+      "name": "TriangleFreeCodeCap.threeCycle",
+      "role": "core",
+      "prose_ref": "Theorem on symmetries",
+      "note": "The 3-cycle (a b c)."
+    },
+    {
+      "name": "TriangleFreeCodeCap.doubleTransposition",
+      "role": "core",
+      "prose_ref": "Theorem on symmetries",
+      "note": "The product of the transpositions (a b) and (c d)."
+    },
+    {
+      "name": "TriangleFreeCodeCap.completeGraph",
+      "role": "core",
+      "prose_ref": "Theorem on two codes",
+      "note": "The complete graph."
+    },
+    {
+      "name": "TriangleFreeCodeCap.graphWeight",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "The number of edges."
+    },
+    {
+      "name": "TriangleFreeCodeCap.submoduleFinset",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "The finite set of members of a code."
+    },
+    {
+      "name": "TriangleFreeCodeCap.weightCount",
+      "role": "core",
+      "prose_ref": "Symmetries (Section 2)",
+      "note": "The number of members of a given weight."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsTriangleFreeDiffFamily",
+      "role": "core",
+      "prose_ref": "The dual problem (Section 2)",
+      "note": "No difference of two distinct members contains a triangle."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsOddCycleFreeDiffFamily",
+      "role": "core",
+      "prose_ref": "The dual problem (Section 2)",
+      "note": "No difference of two distinct members contains an odd cycle."
+    },
+    {
+      "name": "TriangleFreeCodeCap.D_K3",
+      "role": "core",
+      "prose_ref": "The dual problem (Section 2)",
+      "note": "Largest size of a family with triangle-free differences."
+    },
+    {
+      "name": "TriangleFreeCodeCap.D_Codd",
+      "role": "core",
+      "prose_ref": "The dual problem (Section 2)",
+      "note": "Largest size of a family with odd-cycle-free differences."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsLinearTriangleFreeFamily",
+      "role": "core",
+      "prose_ref": "The dual problem (Section 2)",
+      "note": "A linear subspace of graphs none of whose members contains a triangle."
+    },
+    {
+      "name": "TriangleFreeCodeCap.evenWeightSubspace",
+      "role": "core",
+      "prose_ref": "The dual problem (Section 2)",
+      "note": "The subspace of graphs with an even number of edges."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsSubgraph",
+      "role": "core",
+      "prose_ref": "The count I (Section 2)",
+      "note": "Every edge of S is an edge of G."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsTriangleIndep",
+      "role": "core",
+      "prose_ref": "The count I (Section 2)",
+      "note": "Subgraphs of G containing at most one edge of every triangle of G."
+    },
+    {
+      "name": "TriangleFreeCodeCap.triIndepFinset",
+      "role": "core",
+      "prose_ref": "The count I (Section 2)",
+      "note": "The finite set I(G) of triangle-independent subgraphs of G."
+    },
+    {
+      "name": "TriangleFreeCodeCap.triIndepCount",
+      "role": "core",
+      "prose_ref": "The count I (Section 2)",
+      "note": "The count I(G) = |I(G)|."
+    },
+    {
+      "name": "TriangleFreeCodeCap.IsCompleteMultipartite",
+      "role": "core",
+      "prose_ref": "The count I (Section 2)",
+      "note": "Non-adjacency is transitive."
+    },
+    {
+      "name": "TriangleFreeCodeCap.partOf",
+      "role": "core",
+      "prose_ref": "The count I (Section 2)",
+      "note": "The non-adjacency class (part) containing a vertex."
+    },
+    {
+      "name": "TriangleFreeCodeCap.parts",
+      "role": "core",
+      "prose_ref": "The count I (Section 2)",
+      "note": "The set of parts of a graph."
+    },
+    {
+      "name": "TriangleFreeCodeCap.graphOfRel",
+      "role": "core",
+      "prose_ref": "The count I (Section 2)",
+      "note": "The graph defined by a symmetric relation on vertices."
+    },
+    {
+      "name": "TriangleFreeCodeCap.delVert",
+      "role": "core",
+      "prose_ref": "The count I (Section 2)",
+      "note": "The induced subgraph G - v obtained by deleting vertex v."
+    }
+  ],
+  "sanity_witnesses": [
+    {
+      "decl": "TriangleFreeCodeCap.sanity_card_UEdge_four",
+      "expected_equality": "Fintype.card (UEdge 4) = 6",
+      "description": "Four vertices have six pairs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.sanity_exponent_seven",
+      "expected_equality": "Nat.choose 7 2 - 7 ^ 2 / 4 = 9",
+      "description": "The exponent of the upper bound at n = 7 is 9."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.sanity_exponent_eight",
+      "expected_equality": "Nat.choose 8 2 - 8 ^ 2 / 4 = 12",
+      "description": "The exponent of the upper bound at n = 8 is 12."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.sanity_M_K3_three",
+      "expected_equality": "M_K3 3 = 2",
+      "description": "The value at n = 3 is 2."
+    }
+  ],
+  "theorem_signatures": [
+    {
+      "claim_id": "thm_values",
+      "decl": "TriangleFreeCodeCap.paper_values",
+      "applicability": "unconditional",
+      "assumptions_plain": "No binders. M_K3 and M_Codd are suprema of cardinalities over all finite families with the property.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_dual",
+      "decl": "TriangleFreeCodeCap.paper_dual",
+      "applicability": "instantiable",
+      "assumptions_plain": "n is any natural number. D_K3 and D_Codd are suprema of cardinalities over all finite families of graphs on Fin n with no triangle, respectively no odd cycle, in any symmetric difference of distinct members.",
+      "witness_status": "pending_replay",
+      "witness_decl": "TriangleFreeCodeCap.paper_dual_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_lindual",
+      "decl": "TriangleFreeCodeCap.paper_lindual",
+      "applicability": "instantiable",
+      "assumptions_plain": "n is any natural number and S is any ZMod 2 subspace of Graph n whose members all lack a triangle. The equality biconditional assumes n != 3; balanced bipartitions have exactly floor(n^2/4) cross edges.",
+      "witness_status": "pending_replay",
+      "witness_decl": "TriangleFreeCodeCap.paper_lindual_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_symmetry",
+      "decl": "TriangleFreeCodeCap.paper_symmetry",
+      "applicability": "instantiable",
+      "assumptions_plain": "n is a natural number, V a subspace of Graph n that is optimal. Part (i) assumes n >= 5 and quantifies over distinct a, b. Part (ii) assumes n >= 6 and quantifies over pairwise distinct a, b, c. Part (iii) assumes odd n >= 7 and quantifies over pairwise distinct a, b, c, d.",
+      "witness_status": "pending_replay",
+      "witness_decl": "TriangleFreeCodeCap.paper_symmetry_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_twocodes",
+      "decl": "TriangleFreeCodeCap.paper_two_codes",
+      "applicability": "unconditional",
+      "assumptions_plain": "No binders: the permutation and the two codes are given by the existential statement; in the last clause sigma is any permutation of the 8 vertices.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_upper",
+      "decl": "TriangleFreeCodeCap.paper_upper",
+      "applicability": "instantiable",
+      "assumptions_plain": "n is any natural number; in the second part V is any optimal linear triangle code on n vertices.",
+      "witness_status": "pending_replay",
+      "witness_decl": "TriangleFreeCodeCap.paper_upper_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_small",
+      "decl": "TriangleFreeCodeCap.paper_small",
+      "applicability": "unconditional",
+      "assumptions_plain": "No binders.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_compression",
+      "decl": "TriangleFreeCodeCap.paper_compression",
+      "applicability": "instantiable",
+      "assumptions_plain": "n is any natural number; the supremum of triIndepCount runs over all graphs on Fin n.",
+      "witness_status": "pending_replay",
+      "witness_decl": "TriangleFreeCodeCap.paper_compression_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_zykov",
+      "decl": "TriangleFreeCodeCap.paper_zykov",
+      "applicability": "instantiable",
+      "assumptions_plain": "n is any natural number; the existential supplies a complete multipartite graph G on Fin n maximizing triIndepCount over all graphs on Fin n.",
+      "witness_status": "pending_replay",
+      "witness_decl": "TriangleFreeCodeCap.paper_zykov_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_deletion",
+      "decl": "TriangleFreeCodeCap.paper_deletion",
+      "applicability": "instantiable",
+      "assumptions_plain": "m is any natural number (so the vertex count n = m + 1 is at least 1), G is any complete multipartite graph on Fin (m + 1), and v is any vertex of Fin (m + 1); the sum runs over all parts of G other than partOf G v.",
+      "witness_status": "pending_replay",
+      "witness_decl": "TriangleFreeCodeCap.paper_deletion_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_lemma1",
+      "decl": "TriangleFreeCodeCap.paper_cor_lemma1",
+      "applicability": "unconditional",
+      "assumptions_plain": "No binders: the first conjunct quantifies over every natural number n and states the product bounds and equivalences for K_3 and C_odd; the second quantifies over all n with 3 <= n <= 8 and states exact equality.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_complement",
+      "decl": "TriangleFreeCodeCap.paper_complement",
+      "applicability": "instantiable",
+      "assumptions_plain": "n is a natural number, V an optimal linear triangle code, P a balanced map to Bool; f is any function on the inside pairs with values in ZMod 2.",
+      "witness_status": "pending_replay",
+      "witness_decl": "TriangleFreeCodeCap.paper_complement_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_orbit",
+      "decl": "TriangleFreeCodeCap.paper_orbit",
+      "applicability": "instantiable",
+      "assumptions_plain": "n is a natural number, H any subgroup of the permutations of Fin n, V an optimal linear triangle code invariant under H, P a balanced map to Bool whose set of cross pairs is H-invariant; min of two subspaces is their intersection; S is any H-invariant finite set of pairs whose indicator graph has no triangle.",
+      "witness_status": "pending_replay",
+      "witness_decl": "TriangleFreeCodeCap.paper_orbit_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_forbidden",
+      "decl": "TriangleFreeCodeCap.no_perm_with_forbidden_pow_n7",
+      "applicability": "instantiable",
+      "assumptions_plain": "pi is any permutation of Fin 7 and V any optimal linear triangle code on 7 vertices; the hypothesis is that for some natural number k the power pi^k is a transposition, a 3-cycle, or a product of two disjoint transpositions, of distinct vertices.",
+      "witness_status": "pending_replay",
+      "witness_decl": "TriangleFreeCodeCap.no_perm_with_forbidden_pow_n7_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_sevensym",
+      "decl": "TriangleFreeCodeCap.paper_symmetric_seven",
+      "applicability": "unconditional",
+      "assumptions_plain": "No binders: three existential statements.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_seventypes",
+      "decl": "TriangleFreeCodeCap.paper_seven_types",
+      "applicability": "instantiable",
+      "assumptions_plain": "Universal over all permutations pi of Fin 7; no extra hypotheses.",
+      "witness_status": "pending_replay",
+      "witness_decl": "TriangleFreeCodeCap.paper_seven_types_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_weights",
+      "decl": "TriangleFreeCodeCap.paper_weights",
+      "applicability": "unconditional",
+      "assumptions_plain": "No binders: one existential statement.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    }
+  ],
+  "type_trap_audit": [
+    {
+      "decl": "TriangleFreeCodeCap.IsBalancedPart",
+      "trap": "nat_div",
+      "operand_key": "/ 2",
+      "guarded_obligation": "none: floor intended",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "n / 2 is natural-number division, the floor of n/2, the size of the smaller side of a balanced bipartition, as Section 2 states."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.IsOptimalLinearTriangleCode",
+      "trap": "classical_choose",
+      "operand_key": "Classical.choose",
+      "guarded_obligation": "none: not a choice operator",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The match is the binomial coefficient n.choose 2 (Nat.choose), the number of pairs; no choice operator occurs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.IsOptimalLinearTriangleCode",
+      "trap": "nat_sub",
+      "operand_key": "- n",
+      "guarded_obligation": "n ^ 2 / 4 ≤ n.choose 2",
+      "category": "proved_guard",
+      "guard_decl": "TriangleFreeCodeCap.sq_div_four_le_choose_two",
+      "disposition": "The subtrahend n ^ 2 / 4 is at most n.choose 2 for every natural n (sq_div_four_le_choose_two), so the truncated difference is the ordinary one."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.IsOptimalLinearTriangleCode",
+      "trap": "nat_div",
+      "operand_key": "/ 4",
+      "guarded_obligation": "none: floor intended",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "n^2 / 4 is natural-number division, the floor of n^2/4, written m(n) in the paper."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.UEdge",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "none: set-builder syntax",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The match is the subtype separator // of { e : Sym2 (Fin n) // not e.IsDiag }; no division occurs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.UEdge",
+      "trap": "nat_div",
+      "operand_key": "/ ¬",
+      "guarded_obligation": "none: set-builder syntax",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The match is the subtype separator // of { e : Sym2 (Fin n) // not e.IsDiag }; no division occurs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.no_perm_with_forbidden_pow_n7",
+      "trap": "real_log_rpow",
+      "operand_key": "^ k",
+      "guarded_obligation": "none: group power",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "pi ^ k is the k-th power in the group of permutations, k a natural number; no real power occurs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_complement",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "none: set-builder syntax",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The match is the subtype separator // of the type of inside pairs; no division occurs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_complement",
+      "trap": "nat_div",
+      "operand_key": "/ e",
+      "guarded_obligation": "none: set-builder syntax",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The match is the subtype separator // of the type of inside pairs; no division occurs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_symmetry",
+      "trap": "nat_mod",
+      "operand_key": "% 2",
+      "guarded_obligation": "2 != 0",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "n % 2 = 1 says that n is odd; the modulus 2 is not zero."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_upper",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (n.choose 2 - n ^ 2 / 4)",
+      "guarded_obligation": "none: natural-number power",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A natural-number power of 2 with a natural exponent; no real power occurs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_upper",
+      "trap": "classical_choose",
+      "operand_key": "Classical.choose",
+      "guarded_obligation": "none: not a choice operator",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The match is the binomial coefficient n.choose 2 (Nat.choose); no choice operator occurs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_upper",
+      "trap": "nat_sub",
+      "operand_key": "- n",
+      "guarded_obligation": "n ^ 2 / 4 ≤ n.choose 2",
+      "category": "proved_guard",
+      "guard_decl": "TriangleFreeCodeCap.sq_div_four_le_choose_two",
+      "disposition": "The subtrahend n ^ 2 / 4 is at most n.choose 2 for every natural n (sq_div_four_le_choose_two), so the truncated difference is the ordinary one."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_upper",
+      "trap": "nat_div",
+      "operand_key": "/ 4",
+      "guarded_obligation": "none: floor intended",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "n^2 / 4 is natural-number division, the floor of n^2/4, written m(n) in the paper."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.instDecidableAdj",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableAdj",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Decidability instance for adjacency, by unfolding to equality in ZMod 2; a decidability instance is a subsingleton, so no statement depends on which instance is used."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_cor_lemma1",
+      "trap": "real_log_rpow",
+      "operand_key": "^ n.choose",
+      "guarded_obligation": "none: natural-number power",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A natural-number power of 2 with exponent n.choose 2; no real power occurs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_cor_lemma1",
+      "trap": "classical_choose",
+      "operand_key": "Classical.choose",
+      "guarded_obligation": "none: not a choice operator",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The match is the binomial coefficient n.choose 2 (Nat.choose); no choice operator occurs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_cor_lemma1",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (n.choose 2 - n ^ 2 / 4)",
+      "guarded_obligation": "none: natural-number power",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A natural-number power of 2 with a natural exponent; no real power occurs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_cor_lemma1",
+      "trap": "nat_sub",
+      "operand_key": "- n",
+      "guarded_obligation": "n ^ 2 / 4 ≤ n.choose 2",
+      "category": "proved_guard",
+      "guard_decl": "TriangleFreeCodeCap.sq_div_four_le_choose_two",
+      "disposition": "The subtrahend n ^ 2 / 4 is at most n.choose 2 for every natural n (sq_div_four_le_choose_two), so the truncated difference is the ordinary one."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_cor_lemma1",
+      "trap": "nat_div",
+      "operand_key": "/ 4",
+      "guarded_obligation": "none: floor intended",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "n^2 / 4 is natural-number division, the floor of n^2/4, written m(n) in the paper."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_deletion",
+      "trap": "real_log_rpow",
+      "operand_key": "^ Q.card",
+      "guarded_obligation": "none: natural-number power",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A natural-number power of 2 with exponent Q.card; no real power occurs."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_deletion",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "1 ≤ 2 ^ Q.card",
+      "category": "proved_guard",
+      "guard_decl": "TriangleFreeCodeCap.card_pos_of_mem_parts",
+      "disposition": "2 ^ Q.card >= 1 holds for every natural number Q.card, and every part Q in parts G is nonempty (card_pos_of_mem_parts), so 2 ^ Q.card >= 2 and the subtraction never truncates."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_dual",
+      "trap": "nat_div",
+      "operand_key": "/ 4",
+      "guarded_obligation": "none: floor intended",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "n^2 / 4 is natural-number division, the floor of n^2/4, written m(n) in the paper."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.paper_lindual",
+      "trap": "nat_div",
+      "operand_key": "/ 4",
+      "guarded_obligation": "none: floor intended",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "n^2 / 4 is natural-number division, the floor of n^2/4, written m(n) in the paper."
+    },
+    {
+      "decl": "TriangleFreeCodeCap.F8.instFintypeF8",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instFintypeF8",
+      "guarded_obligation": "None: a private Fintype instance on an internal proof helper type.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Private Fintype instance on the internal 8-element helper type F8 (via Fintype.ofEquiv (Fin 8) equivFin8.symm); Fintype is a subsingleton and F8 does not appear in any public theorem statement."
+    }
+  ],
+  "external_artifacts": [
+    {
+      "id": "compute",
+      "role": "exact replay of the finite computations (hermetic compute.py)",
+      "path": "compute.py",
+      "sha256": "de7183b319218585a4cc83b0c4f1e116b8eccec959e6b9fd70ab3cf475de61b5",
+      "cwd": ".",
+      "input_files": [
+        {
+          "path": "data/Witnesses.lean",
+          "sha256": "ac54df98b47cde3f390dddadc82d7c1b1bf08bdc7e7614171c294dd5fc2d06d6"
+        },
+        {
+          "path": "data/axioms.out",
+          "sha256": "3c20c31a4ccebfa18b3f2363db37288044420f9d61a235f53206c2204cc8bae8"
+        }
+      ],
+      "discharged_hypothesis": "Independent integer-and-fraction cross-check of the finite computations the paper quotes, among them the 10660-submodule exclusion for the 7-cycle case of Proposition 17 (which is also proved in pure-kernel Lean 4 as TriangleFreeCodeCap.paper_seven_types).",
+      "acceptance_predicate": "The script exits 0 and its output, bound by hash, ends with the line RECOMPUTE: PASS.",
+      "archive_status": "regenerable_deterministic",
+      "checker_cmd": "python3 compute.py",
+      "checker_stdout_path": "compute.out",
+      "checker_stdout_sha256": "c1f088236759cf29cceb10674d1d4c5768c8219a1792f63b581bdc98fc80ac31",
+      "success_pattern": "RECOMPUTE: PASS",
+      "execution_mode": "live_verified"
+    }
+  ],
+  "claims": [
+    {
+      "id": "thm_values",
+      "tex_label": "thm:values",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "M_{K_3}(7) = M_{C_odd}(7) = 512 and M_{K_3}(8) = M_{C_odd}(8) = 4096. There is a linear triangle code of dimension 9 on 7 vertices and one of dimension 12 on 8 vertices",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_values",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_dual",
+      "tex_label": "thm:dual",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every n >= 0, D_{K_3}(n) = D_{C_odd}(n) = 2^floor(n^2/4)",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_dual",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_lindual",
+      "tex_label": "thm:lindual",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Let n >= 0 and let S be a linear family of graphs on n vertices none of whose members contains a triangle. Then dim S <= floor(n^2/4). If n != 3, equality holds if and only if S is the family of all subgraphs of a balanced complete bipartite graph on the n vertices (one with floor(n^2/4) edges)",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_lindual",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_symmetry",
+      "tex_label": "thm:symmetry",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Let V be an optimal linear triangle code on n vertices. (i) If n >= 5, V is not invariant under any transposition. (ii) If n >= 6, V is not invariant under any 3-cycle. (iii) If n >= 7 and n is odd, V is not invariant under any product of two disjoint transpositions",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_symmetry",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_twocodes",
+      "tex_label": "thm:twocodes",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "There are a permutation pi of order 7 of the 8 vertices and two optimal linear triangle codes V and W on 8 vertices, both invariant under pi and both containing the complete graph, such that V has exactly 7 members with 4 edges and W has none. No permutation of the vertices maps V to W",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_two_codes",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_upper",
+      "tex_label": "prop:upper",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every n >= 0, M_{K_3}(n) <= M_{C_odd}(n) <= 2^(C(n,2) - floor(n^2/4)). If an optimal linear triangle code on n vertices exists, both numbers equal 2^(C(n,2) - floor(n^2/4))",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_upper",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_small",
+      "tex_label": "prop:small",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "M_{K_3}(n) = M_{C_odd}(n) for 3 <= n <= 6, with values 2, 4, 16, 64 at n = 3, 4, 5, 6",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_small",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_compression",
+      "tex_label": "lem:compression",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every n >= 0, D_{K_3}(n) is the maximum of I(G) over all graphs G on n vertices, where I(G) counts the edge sets of G that contain at most one edge of every triangle of G",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_compression",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_zykov",
+      "tex_label": "lem:zykov",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every n >= 0 some complete multipartite graph on n vertices attains the maximum of I(G)",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_zykov",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_deletion",
+      "tex_label": "lem:deletion",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Let n >= 1, let G be a complete multipartite graph on n vertices, and let v be a vertex of G. Let P_v be the part of G containing v and let Q_2, ..., Q_r be the remaining parts of G. Then I(G) <= (1 + sum_{j>=2} (2^|Q_j| - 1)) I(G - v)",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_deletion",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_lemma1",
+      "tex_label": "cor:lemma1",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every n >= 0 and for F = K_3 and F = C_odd, M_F(n) D_F(n) <= 2^C(n,2) is equivalent to M_F(n) <= 2^(C(n,2) - floor(n^2/4)), and for 3 <= n <= 8 it is an equality",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_cor_lemma1",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_complement",
+      "tex_label": "lem:complement",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Let V be an optimal linear triangle code on n vertices and P a balanced bipartition. The space of all graphs is the direct sum of V and the space of subgraphs of the complete bipartite graph of P, and every prescribed set of inside pairs of P is the set of inside pairs of some member of V",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_complement",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_orbit",
+      "tex_label": "lem:orbit",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Let H be a group of permutations of the n vertices, V an H-invariant optimal linear triangle code, and P a balanced bipartition whose set E_P of cross pairs is H-invariant. Then dim(V cap Fix(H)) + orb_H(E_P) = orb_H(all pairs). If S is an H-invariant set of pairs that forms a graph without a triangle, then orb_H(S) <= orb_H(E_P)",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_orbit",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_forbidden",
+      "tex_label": "prop:forbidden",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Let V be an optimal linear triangle code on 7 vertices and pi a permutation of the vertices. If some power of pi is a transposition, a 3-cycle or a product of two disjoint transpositions, then V is not invariant under pi",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.no_perm_with_forbidden_pow_n7",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_sevensym",
+      "tex_label": "prop:sevensym",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For each r in {3, 5, 6} there are a permutation of order r of the 7 vertices and an optimal linear triangle code on 7 vertices that is invariant under it",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_symmetric_seven",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_seventypes",
+      "tex_label": "prop:seventypes",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "A permutation of 7 vertices leaves some optimal linear triangle code on 7 vertices invariant if and only if its cycle type is 1^7, 2^3 1, 3^2 1, 5 1^2 or 6 1",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_seven_types",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_weights",
+      "tex_label": "prop:weights",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "There is an optimal linear triangle code on 8 vertices all of whose members have an even number of edges, with 1 member each of weights 0 and 28, none of weights 2 and 26, 7 each of weights 4 and 24, 14 each of weights 6 and 22, 105 each of weights 8 and 20, 336 each of weights 10 and 18, 847 each of weights 12 and 16, and 1476 of weight 14",
+      "tier": "lean_kernel",
+      "lean_decl": "TriangleFreeCodeCap.paper_weights",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    }
+  ]
+}
