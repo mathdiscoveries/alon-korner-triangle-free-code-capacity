@@ -1,4 +1,4 @@
-"""Hermetic exact replay of the finite computations of the paper (Draft 4).
+"""Hermetic exact replay of the finite computations of the paper (Draft 5).
 
 Inputs (declared under [compute] inputs in paper.toml, read from data/):
   data/Witnesses.lean     the Lean source of the bases the kernel checked;
