@@ -170,6 +170,35 @@ sources:
     location: "arXiv:2310.19891 (2023/2024)"
     relationship: background
     note: "Read in full as arXiv:2310.19891v2; upper bounds and comparisons for linear vs. general graph codes."
+  - title: "Extremal problems related to Betti numbers of flag complexes"
+    authors:
+      - "Michal Adamaszek"
+    id: "arXiv:1109.4775"
+    type: paper
+    location: "https://arxiv.org/abs/1109.4775"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Edge-colorings of graphs avoiding complete graphs with a prescribed coloring"
+    authors:
+      - "Fabricio S. Benevides"
+      - "Carlos Hoppen"
+      - "Rudini Menezes Sampaio"
+    id: "arXiv:1605.08013"
+    type: paper
+    location: "https://arxiv.org/abs/1605.08013"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Graph-codes"
+    authors:
+      - "Noga Alon"
+    id: "arXiv:2301.13305"
+    type: paper
+    location: "https://arxiv.org/abs/2301.13305"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 

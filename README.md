@@ -63,6 +63,9 @@ Local `lakefile.toml` pins Lean 4 (`v4.35.0`) and Mathlib without bundling the e
 - **S. Norin and Y. R. Sun**, *"Triangle-independent sets vs. cuts"* (`https://arxiv.org/abs/1602.04370`, 2016) — Read in full as arXiv:1602.04370v1; triangle-independent edge sets.
 - **O. Pikhurko, K. Staden, and Z. B. Yilma**, *"The Erdős-Rothschild problem on edge-colourings with forbidden monochromatic cliques"* (Math. Proc. Cambridge Philos. Soc. 163 (2017), 341-356; `https://arxiv.org/abs/1605.05074`) — Read in full as arXiv:1605.05074v2; Zykov symmetrisation with product decomposition.
 - **Leo Versteegen**, *"Upper bounds for linear graph codes"* (`https://arxiv.org/abs/2310.19891`, 2023/2024) — Read in full as arXiv:2310.19891v2; upper bounds and comparisons for linear vs. general graph codes.
+- Michal Adamaszek, "Extremal problems related to Betti numbers of flag complexes" ([arXiv:1109.4775](https://arxiv.org/abs/1109.4775)).
+- Fabricio S. Benevides, Carlos Hoppen, Rudini Menezes Sampaio, "Edge-colorings of graphs avoiding complete graphs with a prescribed coloring" ([arXiv:1605.08013](https://arxiv.org/abs/1605.08013)).
+- Noga Alon, "Graph-codes" ([arXiv:2301.13305](https://arxiv.org/abs/2301.13305)).
 
 ## Links
 
