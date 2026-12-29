@@ -46,6 +46,11 @@
       "identifier": "https://doi.org/10.1007/PL00009326",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/9781009310956",
+      "relation": "references",
+      "resource_type": "publication-book"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

@@ -7,7 +7,6 @@ Authors: Tyler B. Hughes
 -/
 
 public import Solution
-public import Mathlib.Tactic
 
 /-!
 # Small test graphs for the Sanity checks
@@ -80,7 +79,7 @@ theorem ak_K3 : HasTriangle (completeGraph 3) :=
 theorem ak_K3_ne_zero : completeGraph 3 ≠ 0 :=
   fun h => ak_zmod_ne (congrFun h (mkEdge ak_ne01)).symm
 
-/-- The symmetric relation `x + y = 1` on `Fin 3` (only the pair `{0, 1}`). -/
+/-- For `x y : Fin 3`, the relation `x.val + y.val = 1` in `ℕ` selects the pair `{0, 1}`. -/
 abbrev ak_rel01 (x y : Fin 3) : Prop := x.val + y.val = 1
 
 /-- `ak_rel01` is symmetric. -/

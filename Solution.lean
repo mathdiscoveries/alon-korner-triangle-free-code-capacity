@@ -263,11 +263,13 @@ def graphOfRel {n : ℕ} (R : Fin n → Fin n → Prop) [DecidableRel R]
 def IsCompleteMultipartite {n : ℕ} (G : Graph n) : Prop :=
   ∀ u v w : Fin n, ¬ adj G u v → ¬ adj G v w → ¬ adj G u w
 
-/-- The part (non-adjacency class) containing vertex `x`. -/
+/-- All vertices non-adjacent to `x`, including `x` itself. In a complete multipartite graph
+this is the part containing `x`. -/
 def partOf {n : ℕ} (G : Graph n) (x : Fin n) : Finset (Fin n) :=
   Finset.univ.filter (fun y : Fin n => ¬ adj G x y)
 
-/-- The set of parts of `G`. -/
+/-- The distinct sets `partOf G x` as `x` varies. For complete multipartite `G`,
+these are its parts. -/
 def parts {n : ℕ} (G : Graph n) : Finset (Finset (Fin n)) :=
   Finset.univ.image (partOf G)
 

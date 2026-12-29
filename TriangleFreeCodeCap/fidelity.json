@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "TriangleFreeCodeCap",
   "spec_module": "Challenge",
-  "sources_sha256": "091987ff58164b7afbfacacb4d3ab4bb1293ce73e72450fbe06ad6545c116521",
+  "sources_sha256": "bd5a24d46a3362adaf8f52bd9021ec2e434fd2c5d0b13e4d362d503f42b33a8f",
   "verdict": "PASS",
   "blocking_reds": 0,
   "discipline": "info-coding",
@@ -599,9 +599,9 @@
       "lean_theorem": "TriangleFreeCodeCapChallenge.adj_symm_local",
       "lean_statement_sha256": "f533ba4977f859f60603f08b004ab202ee883a6eb509f239f1604a61bd537f76",
       "fidelity": "exact",
-      "counts_as_lean": true,
+      "counts_as_lean": false,
       "nonvacuous_witness": "TriangleFreeCodeCap.adj_symm_local_nonvacuous",
-      "justification": "Matches helper_adj_symm. It carries its own proof term in Challenge.lean, is used to define delVert, is not in comparator.json and is not a manuscript claim. Kernel witness bound."
+      "justification": "For every natural n, graph G on Fin n and vertices u and v, adj G u v implies adj G v u, with no distinctness hypothesis. Both files prove this directly. It supplies symmetry for delVert. The ledger explicitly excludes it from the manuscript claims (the informal claim ledger), and it is absent from the 18 comparison targets (package/comparator.json:4-23). Exclude it from the reader-facing claim count."
     },
     {
       "claim_id": "thm_values",
@@ -694,7 +694,7 @@
     {
       "claim_id": "lem_compression",
       "is_main": false,
-      "informal_statement": "Lemma 9 (lem:compression): Kleitman downward compression identity D_{K_3}(n) = max_G I(G) over all graphs G on n vertices.",
+      "informal_statement": "Lemma 9 (lem:compression): Downward compression identity D_{K_3}(n) = max_G I(G) over all graphs G on n vertices.",
       "lean_theorem": "TriangleFreeCodeCapChallenge.paper_compression",
       "lean_statement_sha256": "62979e86653fa80cf5f5f227a253f63f804fe06651f5a3f181f24c9004b8b034",
       "fidelity": "exact",

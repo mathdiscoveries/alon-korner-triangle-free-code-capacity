@@ -8,7 +8,6 @@ Authors: Tyler B. Hughes
 
 public import Solution
 public import TriangleFreeCodeCap.SanityGraphs
-public import Mathlib.Tactic
 
 /-!
 # Sanity checks for the triangle-free code capacity Challenge surface
@@ -320,7 +319,7 @@ theorem ak_permSubmodule_mem :
     completeGraph 8 ∈ permSubmodule (Equiv.swap (0 : Fin 8) 1) code8_c7 :=
   (mem_permSubmodule_iff _ _ _).2 (by rw [ak_permGraph_complete]; exact completeGraph_mem_code8_c7)
 
-/-- Relabelling `code8_c7` never gives the other optimal code `code8_t8`. -/
+/-- Swapping vertices `0` and `1` in `code8_c7` does not give `code8_t8`. -/
 theorem ak_permSubmodule_ne : permSubmodule (Equiv.swap (0 : Fin 8) 1) code8_c7 ≠ code8_t8 :=
   non_uniqueness_optimal_linear_n8 _
 
@@ -558,11 +557,11 @@ theorem ak_triIndepCount_K3_ne : triIndepCount (completeGraph 3) ≠ 8 := by
 
 /-! ### Multipartite graphs and vertex deletion -/
 
-/-- The relation `x + y = 1` defines a graph with the edge `{0, 1}`. -/
+/-- The relation `x.val + y.val = 1` in `ℕ` defines a graph with the edge `{0, 1}`. -/
 theorem ak_graphOfRel_adj : adj (graphOfRel ak_rel01 ak_rel01_symm) 0 1 :=
   (adj_graphOfRel_iff _ _ 0 1).2 ⟨by decide, by decide⟩
 
-/-- The relation `x + y = 1` does not give the edge `{0, 2}`. -/
+/-- The relation `x.val + y.val = 1` in `ℕ` does not give the edge `{0, 2}`. -/
 theorem ak_graphOfRel_not_adj : ¬ adj (graphOfRel ak_rel01 ak_rel01_symm) 0 2 :=
   fun h => absurd ((adj_graphOfRel_iff _ _ 0 2).1 h) (by decide)
 
@@ -573,11 +572,11 @@ theorem ak_IsCompleteMultipartite_K3 : IsCompleteMultipartite (completeGraph 3) 
 theorem ak_IsCompleteMultipartite_edge : ¬ IsCompleteMultipartite ak_edge01 :=
   fun h => h 0 2 1 (ak_edge01_not_adj 0 2 (by decide)) (ak_edge01_not_adj 2 1 (by decide)) ak_adj01
 
-/-- The part of `0` in the single-edge graph contains the isolated vertex `2`. -/
+/-- The set of non-neighbors of `0` in the single-edge graph contains the isolated vertex `2`. -/
 theorem ak_partOf_mem : (2 : Fin 3) ∈ partOf ak_edge01 0 :=
   Finset.mem_filter.2 ⟨Finset.mem_univ _, ak_edge01_not_adj 0 2 (by decide)⟩
 
-/-- The part of `0` in the single-edge graph does not contain its neighbour `1`. -/
+/-- The set of non-neighbors of `0` in the single-edge graph does not contain its neighbour `1`. -/
 theorem ak_partOf_not_mem : (1 : Fin 3) ∉ partOf ak_edge01 0 :=
   fun h => (Finset.mem_filter.1 h).2 ak_adj01
 

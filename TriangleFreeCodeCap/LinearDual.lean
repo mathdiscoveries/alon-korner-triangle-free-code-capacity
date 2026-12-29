@@ -25,7 +25,8 @@ dual Alon–Körner problem) and the exact `n = 3` classification for `TriangleF
    - Equality `graphWeight G = n ^ 2 / 4` holds if and only if `edgeSet G = crossEdges P`
      for some balanced bipartition `P : Fin n → Bool`.
 2. **Linear triangle-free families (`IsLinearTriangleFreeFamily`):**
-   - Exact equivalence with triangle-free-difference families on `submoduleFinset S`.
+   - `DualCapacity.lean` proves the equivalence
+     `IsLinearTriangleFreeFamily S ↔ IsTriangleFreeDiffFamily (submoduleFinset S)`.
    - Triangle cocycle law: on the support `H` of `S`, every triangle `{e, f, g} ⊆ H` satisfies
      `G e + G f + G g = 0` for all `G ∈ S`.
 3. **Theorem `thm:lindual` (`finrank_le_of_isLinearTriangleFreeFamily`,

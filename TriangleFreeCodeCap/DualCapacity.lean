@@ -1140,11 +1140,13 @@ parts). -/
 def IsCompleteMultipartite {n : ℕ} (G : Graph n) : Prop :=
   ∀ u v w : Fin n, ¬ adj G u v → ¬ adj G v w → ¬ adj G u w
 
-/-- The equivalence class (part) of vertex `x` in `G`: all vertices non-adjacent to `x`. -/
+/-- All vertices non-adjacent to `x`, including `x` itself. In a complete multipartite graph
+this is the part containing `x`. -/
 def partOf {n : ℕ} (G : Graph n) (x : Fin n) : Finset (Fin n) :=
   Finset.univ.filter (fun y : Fin n => ¬ adj G x y)
 
-/-- The set of parts of a graph `G`. -/
+/-- The distinct sets `partOf G x` as `x` varies. For complete multipartite `G`,
+these are its parts. -/
 def parts {n : ℕ} (G : Graph n) : Finset (Finset (Fin n)) :=
   Finset.univ.image (partOf G)
 
@@ -1626,7 +1628,8 @@ lemma k1kk_arith_bound (k : ℕ) (hk : 2 ≤ k) :
     _ ≤ 2 ^ k * 2 ^ (k ^ 2) := Nat.mul_le_mul_right _ h4
     _ = 2 ^ (k ^ 2 + k) := by rw [← pow_add, add_comm]
 
-/-- Convexity of `x ↦ 2^x + 2^{k+1-x}` on `[2, k-1]` in pure `ℕ`. -/
+/-- Bounds the sum of the two powers by its common endpoint value on the natural
+number interval `[2, k - 1]`. -/
 lemma two_pow_convex_pair {k x : ℕ} (hx2 : 2 ≤ x) (hxk : x ≤ k - 1) :
     2 ^ x + 2 ^ (k + 1 - x) ≤ 4 + 2 ^ (k - 1) := by
   let d := x - 2

@@ -41,18 +41,17 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      The companion paper (version 2, 2026-11-28, 19 pages; statement numbers
-      below follow it). It states and proves in writing 17 numbered claims
+      The companion paper; statement numbers below follow it. It states and proves in writing 17 numbered claims
       (Theorems 1-5, Propositions 7, 8 and 15-18, Lemmas 9-11, 13 and 14, and
       Corollary 12). This package compares all 17 of them in Lean, including
       all 5 of 5 main theorems, through 18 compared theorems (Theorem 3
       contributes a second theorem for its n = 3 case). For Proposition 17
       (the cycle types of permutations of 7 vertices that leave some
       bound-attaining linear triangle code of dimension C(7,2) - floor(7^2/4) = 9
-      invariant) the paper's 7-cycle case uses an
-      exhaustive enumeration of 10,660 submodules; the Lean proof instead
-      decomposes the graph space under the 7-cycle and checks the remaining
-      cases in the kernel. AI systems generated and checked this work. No
+      invariant) the paper and the Lean proof split the graph space under the
+      7-cycle, and the kernel checks the 1,584 plane-line pairs that remain.
+      The paper's replay script excludes 4,089 of the 10,660 submodules in
+      groups and tests the other 6,571 individually. AI systems generated and checked this work. No
       human mathematician has yet refereed the proof.
   - title: "Structured codes of graphs"
     authors:
@@ -64,12 +63,15 @@ sources:
     id: "https://arxiv.org/abs/2202.06810"
     type: paper
     location: "SIAM J. Discrete Math. 37 (2023), 379-403; arXiv:2202.06810"
-    relationship: background
+    relationship: formalizes
     note: >-
-      Read in full as arXiv:2202.06810v3 (journal version numbering not
-      compared). Introduces M_F(n) and D_F(n), proves Lemma 1 and Proposition 9
-      (bipartite upper bound), establishes M_{K_3}(n) for 3 <= n <= 6 and
-      M_{C_odd}(7) = 2^9, and poses Problem 4 on equality for larger n.
+      Cited statements checked in arXiv:2202.06810v3 (journal version numbering not
+      compared). The paper introduces M_F(n) and D_F(n) and poses Problem 4
+      on equality for larger n. paper_upper formalizes Proposition 9's
+      bipartite upper bound. paper_cor_lemma1 formalizes Lemma 1 for K_3
+      and C_odd and relates the product bounds to that upper bound.
+      paper_small recovers M_{K_3}(n)
+      for 3 <= n <= 6 and paper_values recovers M_{C_odd}(7) = 512.
   - title: "Graph-codes: questions, results and methods"
     authors:
       - "Noga Alon"
@@ -77,7 +79,7 @@ sources:
     type: paper
     location: "Jpn. J. Math. 21 (2026), 1-20; doi:10.1007/s11537-026-2536-1"
     relationship: background
-    note: "Survey of graph codes; metadata and abstract verified on publisher page (article paywalled)."
+    note: "Survey of graph codes; author's copy read in full, metadata and abstract of the published version verified on the publisher page (article paywalled)."
   - title: "Phase transitions of structured codes of graphs"
     authors:
       - "B. Bai"
@@ -88,15 +90,22 @@ sources:
     type: paper
     location: "arXiv:2307.08266 (2023)"
     relationship: background
-    note: "Read in full as arXiv:2307.08266v1; asymptotic rate results for structured graph codes."
+    note: "Cited statements checked in arXiv:2307.08266v1; asymptotic rate results for structured graph codes."
   - title: "A remark on the number of edge colorings of graphs"
     authors:
       - "József Balogh"
     id: "https://doi.org/10.1016/j.ejc.2004.12.004"
     type: paper
     location: "European J. Combin. 27 (2006), 565-573; doi:10.1016/j.ejc.2004.12.004"
-    relationship: background
-    note: "Large-n bound 2^{t_k(n)} on forbidden-pattern two-colorings (abstract and survey cross-check; paywalled)."
+    relationship: adapts
+    note: >-
+      Balogh's bound for two-colorings avoiding a fixed nonmonochromatic
+      clique pattern, as quoted in Gupta, Pehova, Powierski and Staden,
+      Section 1.2, implies D_{K_3}(n) <= 2^{floor(n^2/4)} for sufficiently
+      large n. By an independent argument, paper_dual extends this consequence
+      to every natural n and proves D_{K_3}(n) = D_{C_odd}(n) = 2^{floor(n^2/4)}.
+      The general two-coloring theorem is outside the Lean statement.
+      Only the original abstract was read. The paywalled article body was not read.
   - title: "Extremal Betti numbers and persistence in flag complexes"
     authors:
       - "L. Beers"
@@ -105,18 +114,23 @@ sources:
     type: paper
     location: "arXiv:2502.21294 (2025)"
     relationship: background
-    note: "Read in full as arXiv:2502.21294v1; extremal Betti numbers of flag complexes."
+    note: "Cited statements checked in arXiv:2502.21294v1; extremal Betti numbers of flag complexes."
   - title: "A framework for the generalised Erdos-Rothschild problem and a resolution of the dichromatic triangle case"
     authors:
-      - "P. Gupta"
-      - "Y. Pehova"
-      - "E. Powierski"
-      - "K. Staden"
+      - "Pranshu Gupta"
+      - "Yani Pehova"
+      - "Emil Powierski"
+      - "Katherine Staden"
     id: "https://arxiv.org/abs/2502.12291"
     type: paper
     location: "arXiv:2502.12291 (2025)"
-    relationship: background
-    note: "Read in full as arXiv:2502.12291v1; generalised Erdos-Rothschild survey and Zykov symmetrisation."
+    relationship: adapts
+    note: >-
+      Cited statements checked in arXiv:2502.12291v1. Section 1.2 of this
+      survey of the generalised Erdos-Rothschild problem gives Balogh's
+      forbidden-pattern bound. The triangle case implies the large-n upper
+      bound on D_{K_3}(n) that paper_dual extends independently to all
+      natural n. The survey also discusses Zykov symmetrisation.
   - title: "Edge-colorings avoiding patterns in a triangle"
     authors:
       - "C. Hoppen"
@@ -126,7 +140,7 @@ sources:
     type: paper
     location: "arXiv:2209.06991 (2022)"
     relationship: background
-    note: "Read in full as arXiv:2209.06991v1; pattern-avoiding edge-colorings for large n."
+    note: "Cited statements checked in arXiv:2209.06991v1; pattern-avoiding edge-colorings for large n."
   - title: "Convex hulls of f- and beta-vectors"
     authors:
       - "Dmitry N. Kozlov"
@@ -134,15 +148,34 @@ sources:
     type: paper
     location: "Discrete Comput. Geom. 18 (1997), 421-431; doi:10.1007/PL00009326"
     relationship: background
-    note: "Read in full; Theorem 3.4 on convex hulls of beta-vectors of flag complexes."
+    note: "Cited statement checked in the journal PDF; Theorem 3.4 on convex hulls of beta-vectors of flag complexes."
   - title: "Vraagstuk XXVIII"
     authors:
       - "Willem Mantel"
     id: "https://zbmath.org/2643703"
     type: paper
     location: "Wiskundige Opgaven 10 (1907), 60-61; JFM 38.0270.01"
-    relationship: background
-    note: "zbMATH Open record JFM 38.0270.01 checked (original print not read); sharp triangle-free edge bound and balanced complete bipartite equality case invoked in Theorem 3 (proved self-contained in LinearDual.lean)."
+    relationship: adapts
+    note: >-
+      The written proof of Theorem 3 applies Mantel's sharp triangle-free
+      edge bound and its balanced complete bipartite equality case, as quoted
+      in Zhao, Theorem 1.1.1 and Remark 1.1.2, to the graph of the chosen
+      edge coordinates. LinearDual.lean proves both
+      directly as mantel_theorem and mantel_equality and uses them for
+      paper_lindual and paper_lindual_n3. The zbMATH Open record
+      JFM 38.0270.01 was checked. The original print was not read.
+  - title: "Graph Theory and Additive Combinatorics: Exploring Structure and Randomness"
+    authors:
+      - "Yufei Zhao"
+    id: "https://doi.org/10.1017/9781009310956"
+    type: book
+    location: "Cambridge University Press (2023)"
+    relationship: adapts
+    note: >-
+      Theorem 1.1.1 and Remark 1.1.2 in the author's version of 18 June 2024
+      give Mantel's bound and its equality case. The maximum-degree argument
+      in Zhao's second proof also appears in mantel_structural, which
+      underlies mantel_theorem and mantel_equality in LinearDual.lean.
   - title: "Triangle-independent sets vs. cuts"
     authors:
       - "S. Norin"
@@ -151,7 +184,7 @@ sources:
     type: paper
     location: "arXiv:1602.04370 (2016)"
     relationship: background
-    note: "Read in full as arXiv:1602.04370v1; triangle-independent edge sets."
+    note: "Cited statements checked in arXiv:1602.04370v1; triangle-independent edge sets."
   - title: "The Erdos-Rothschild problem on edge-colourings with forbidden monochromatic cliques"
     authors:
       - "O. Pikhurko"
@@ -161,7 +194,7 @@ sources:
     type: paper
     location: "Math. Proc. Cambridge Philos. Soc. 163 (2017), 341-356; arXiv:1605.05074"
     relationship: background
-    note: "Read in full as arXiv:1605.05074v2; Zykov symmetrisation with product decomposition."
+    note: "Cited statements checked in arXiv:1605.05074v2; Zykov symmetrisation with product decomposition."
   - title: "Upper bounds for linear graph codes"
     authors:
       - "Leo Versteegen"
@@ -169,7 +202,7 @@ sources:
     type: paper
     location: "arXiv:2310.19891 (2023/2024)"
     relationship: background
-    note: "Read in full as arXiv:2310.19891v2; upper bounds and comparisons for linear vs. general graph codes."
+    note: "Cited statements checked in arXiv:2310.19891v2; upper bounds and comparisons for linear vs. general graph codes."
   - title: "Extremal problems related to Betti numbers of flag complexes"
     authors:
       - "Michal Adamaszek"
@@ -225,14 +258,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel and independent Palomar Comparator verification runs after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "All 17 numbered claims of the companion paper are compared in Lean. For Proposition 18 (paper_weights), the compared Lean theorem states a strengthened existence form requiring the witnessing bound-attaining (dimension-12) linear triangle code on 8 vertices to also be invariant under an order-7 permutation and contain K_8, matching TriangleFreeCodeCap/fidelity.json."
@@ -241,7 +274,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Exposes 18 compared theorem specifications in Challenge.lean (which intentionally holds Palomar Comparator sorry placeholders) proved in Solution.lean and the audited TriangleFreeCodeCap library declarations listed in TriangleFreeCodeCap/Verify.lean (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only); comparator.json restricts all 18 compared theorems to the standard axioms, and Palomar submission and Comparator verification of Solution.lean against Challenge.lean are pending. An automated statement-fidelity assessment mapped the 18 formal Lean theorem statements and the definitions of graphs on [n], triangle and odd-cycle codes, the capacities M_{K_3}, M_{C_odd}, D_{K_3} and D_{C_odd}, linear triangle codes and permutation invariance against their informal mathematical statements in the companion paper; the pinned TriangleFreeCodeCap/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references (TriangleFreeCodeCap/Sanity.lean), and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Exposes 18 compared theorem specifications in Challenge.lean (which intentionally holds Palomar Comparator sorry placeholders) proved in Solution.lean and the audited TriangleFreeCodeCap library declarations listed in TriangleFreeCodeCap/Verify.lean (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only); comparator.json restricts all 18 compared theorems to the standard axioms. Palomar lists version 1 of an earlier state of this package as PALOMAR-2026-11-28-000076 (November 28, 2026; commit e5e616fb1a1e2019dcf46267f70a532fd212471c, before the module SevenTypes was added), and the present state has not been submitted as a new version. An automated statement-fidelity assessment mapped the 18 formal Lean theorem statements and the definitions of graphs on [n], triangle and odd-cycle codes, the capacities M_{K_3}, M_{C_odd}, D_{K_3} and D_{C_odd}, linear triangle codes and permutation invariance against their informal mathematical statements in the companion paper; the pinned TriangleFreeCodeCap/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references (TriangleFreeCodeCap/Sanity.lean), and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "TriangleFreeCodeCapChallenge"
@@ -263,7 +296,7 @@ alignment:
     - name: "paper_small"
       informal: "Proposition 8 (prop:small): Exact values M_{K_3}(n) = M_{C_odd}(n) = 2, 4, 16, 64 for n = 3, 4, 5, 6."
     - name: "paper_compression"
-      informal: "Lemma 9 (lem:compression): Kleitman downward compression identity D_{K_3}(n) = max_G I(G) over all graphs G on n vertices."
+      informal: "Lemma 9 (lem:compression): Downward compression identity D_{K_3}(n) = max_G I(G) over all graphs G on n vertices."
     - name: "paper_zykov"
       informal: "Lemma 10 (lem:zykov): Zykov symmetrization: for every n >= 0, some complete multipartite graph on n vertices attains max_G I(G)."
     - name: "paper_deletion"
